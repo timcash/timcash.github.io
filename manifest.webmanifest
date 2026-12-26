@@ -1,0 +1,63 @@
+{
+  "name": "Math Atlas · Tim Cash",
+  "short_name": "Math Atlas",
+  "description": "Explore a zoomable graph of mathematics, animated lessons and simulations.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "lang": "en-US",
+  "categories": [
+    "education",
+    "science"
+  ],
+  "icons": [
+    {
+      "src": "/icons/portfolio-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/pwa-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Project Index",
+      "short_name": "Repos",
+      "description": "Jump to the project index.",
+      "url": "/projects.html#projects"
+    },
+    {
+      "name": "cad-pga",
+      "short_name": "cad-pga",
+      "description": "Jump to the cad-pga section.",
+      "url": "/projects.html#cad-pga"
+    },
+    {
+      "name": "linker",
+      "short_name": "linker",
+      "description": "Jump to the linker section.",
+      "url": "/projects.html#linker"
+    }
+  ]
+}

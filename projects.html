@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Watch the Math Atlas welding simulation and explore Tim Cash's projects in geometry, robotics and software." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="application-name" content="Tim Cash Projects" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Tim Cash" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Tim Cash Projects</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icons/portfolio-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="readme-page">
+      <header class="page-header">
+        <p class="eyebrow">Tim Cash</p>
+        <h1>Projects</h1>
+        <p class="summary">
+          This page is a simple index for the main repos I am actively using. Each section says what the project does,
+          what is live today, and where to start.
+        </p>
+        <ul class="link-list">
+          <li><a href="https://github.com/timcash" target="_blank" rel="noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/timmikecash/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+          <li><a href="/README.md">README</a></li>
+        </ul>
+      </header>
+
+      <nav class="toc" aria-label="Projects" id="projects">
+        <h2>Project Index</h2>
+        <ul>
+          <li><a href="#math-atlas">math-atlas</a></li>
+          <li><a href="#cad-pga">cad-pga</a></li>
+          <li><a href="#linker">linker</a></li>
+          <li><a href="#gmail-agent">gmail-agent</a></li>
+          <li><a href="#dialtone">dialtone</a></li>
+          <li><a href="#guitar-tabs">guitar-tabs</a></li>
+          <li><a href="#web-code">web-code</a></li>
+          <li><a href="#test-repo">test-repo</a></li>
+        </ul>
+      </nav>
+
+      <section class="project-section" id="math-atlas">
+        <h2><a href="/math-atlas/">Math Atlas</a></h2>
+        <p>Follow a weld from the first pulse of heat to the moment the clamps lift. This 30-second simulation
+          connects geometric algebra, heat flow and the bending of a steel plate.</p>
+        <p><a href="/math-atlas/">Watch the run and explore the math</a> ·
+          <a href="https://github.com/timcash/math-atlas">GitHub repository</a> ·
+          <a href="https://github.com/timcash/math-atlas/blob/main/VALIDATION.md">Model checks</a></p>
+        <video width="960" height="540" controls muted loop playsinline preload="none"
+          aria-label="Math Atlas weld simulation, from the math graph to clamp release"
+          poster="https://timcash.github.io/math-atlas/weld.jpg"
+          src="https://timcash.github.io/math-atlas/preview.mp4">
+          <a href="/math-atlas/">Watch the welding simulation</a>
+        </video>
+      </section>
+
+      <section class="project-section" id="cad-pga">
+        <h2>cad-pga</h2>
+        <p>Projective Geometric Algebra demos and notes.</p>
+        <ul>
+          <li><strong>Use:</strong> Live math demos with paired explanations.</li>
+          <li><strong>Status:</strong> Public GitHub Pages site.</li>
+          <li><strong>Practical notes:</strong> This is the clearest example of the docs-plus-demo pattern. It also includes the local Codex bridge and Cloudflare tunnel experiments.</li>
+          <li><strong>Links:</strong> <a href="https://github.com/timcash/cad-pga" target="_blank" rel="noreferrer">Repo</a>, <a href="https://timcash.github.io/cad-pga/" target="_blank" rel="noreferrer">Live</a>, <a href="https://timcash.github.io/cad-pga/codex/" target="_blank" rel="noreferrer">Codex</a>, <a href="https://timcash.github.io/cad-pga/legion/" target="_blank" rel="noreferrer">Legion</a></li>
+        </ul>
+      </section>
+
+      <section class="project-section" id="linker">
+        <h2>linker</h2>
+        <p>WebGPU DAG editor and browser product prototype.</p>
+        <ul>
+          <li><strong>Use:</strong> Workplane editing, onboarding flows, and task dashboards in the browser.</li>
+          <li><strong>Status:</strong> Public GitHub Pages site.</li>
+          <li><strong>Practical notes:</strong> This is the most product-focused repo. It keeps browser UI, auth routes, task routes, and local bridge ideas in one place.</li>
+          <li><strong>Links:</strong> <a href="https://github.com/timcash/linker" target="_blank" rel="noreferrer">Repo</a>, <a href="https://timcash.github.io/linker/" target="_blank" rel="noreferrer">Live</a>, <a href="https://timcash.github.io/linker/auth/" target="_blank" rel="noreferrer">Auth</a>, <a href="https://timcash.github.io/linker/tasks/" target="_blank" rel="noreferrer">Tasks</a></li>
+        </ul>
+      </section>
+
+      <section class="project-section" id="gmail-agent">
+        <h2>gmail-agent</h2>
+        <p>Local Gmail daemon and mailbox task system.</p>
+        <ul>
+          <li><strong>Use:</strong> Gmail OAuth, inbox triage, label-driven task handling, and mailbox-backed agent work.</li>
+          <li><strong>Status:</strong> Local-first service.</li>
+          <li><strong>Practical notes:</strong> This repo handles the email-driven workflows. It turns self-addressed mail into tracked work instead of treating the inbox as passive storage.</li>
+          <li><strong>Links:</strong> <a href="https://github.com/timcash/gmail-agent" target="_blank" rel="noreferrer">Repo</a></li>
+        </ul>
+      </section>
+
+      <section class="project-section" id="dialtone">
+        <h2>dialtone</h2>
+        <p>Runtime and orchestration repo.</p>
+        <ul>
+          <li><strong>Use:</strong> Local launch scripts, plugin management, host setup, and Cloudflare tunnel control.</li>
+          <li><strong>Status:</strong> Local infrastructure repo.</li>
+          <li><strong>Practical notes:</strong> This is where the machine-level glue lives. If a browser app needs a local service, tunnel, or launcher, the pattern usually starts here.</li>
+          <li><strong>Links:</strong> <a href="https://github.com/timcash/dialtone" target="_blank" rel="noreferrer">Repo</a></li>
+        </ul>
+      </section>
+
+      <section class="project-section" id="guitar-tabs">
+        <h2>guitar-tabs</h2>
+        <p>Music tools and early GitHub Pages experiments.</p>
+        <ul>
+          <li><strong>Use:</strong> Guitar tab browsing, simple music routes, and earlier static publishing ideas.</li>
+          <li><strong>Status:</strong> Public GitHub Pages root.</li>
+          <li><strong>Practical notes:</strong> This repo is useful as an earlier prototype. Some of the route and Pages ideas later moved into cad-pga and linker.</li>
+          <li><strong>Links:</strong> <a href="https://github.com/timcash/guitar-tabs" target="_blank" rel="noreferrer">Repo</a>, <a href="https://timcash.github.io/guitar-tabs/" target="_blank" rel="noreferrer">Live</a></li>
+        </ul>
+      </section>
+
+      <section class="project-section" id="web-code">
+        <h2>web-code</h2>
+        <p>Local-only web coding utilities.</p>
+        <ul>
+          <li><strong>Use:</strong> Small trusted tools for coding in the browser or with local web workflows.</li>
+          <li><strong>Status:</strong> Local-only repo.</li>
+          <li><strong>Practical notes:</strong> This is a utility repo, not a public product. It is mainly for fast experiments and local workflows.</li>
+          <li><strong>Links:</strong> <a href="https://github.com/timcash/web-code" target="_blank" rel="noreferrer">Repo</a></li>
+        </ul>
+      </section>
+
+      <section class="project-section" id="test-repo">
+        <h2>test-repo</h2>
+        <p>Sandbox repo for quick checks.</p>
+        <ul>
+          <li><strong>Use:</strong> Testing repo setup, workflow changes, and small experiments.</li>
+          <li><strong>Status:</strong> Local scratch repo.</li>
+          <li><strong>Practical notes:</strong> This is intentionally lightweight. I use it when I want to try something without touching a larger codebase.</li>
+          <li><strong>Links:</strong> No public link.</li>
+        </ul>
+      </section>
+    </main>
+    <script>
+      const film = document.querySelector("#math-atlas video");
+      if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        let resume = true;
+        const observer = new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting && resume) {
+            film.play().catch(() => {});
+          } else if (!entry.isIntersecting && film.currentTime > 0) {
+            resume = !film.paused;
+            film.pause();
+          }
+        });
+        observer.observe(film);
+      }
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("/service-worker.js").catch(function () {
+            // Keep the page usable even if service worker registration fails.
+          });
+        });
+      }
+    </script>
+    <noscript>
+      <p class="noscript-note">This page works without JavaScript. Service worker install is the only feature that is skipped.</p>
+    </noscript>
+  </body>
+</html>

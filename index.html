@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>Math Atlas · Tim Cash</title>
+<meta name="description" content="Explore Tim Cash’s interactive map of mathematics. Zoom from geometric algebra and heat flow into animated lessons, physics experiments and welding simulations.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<script>
+  // Preserve shared links to the original project index.
+  const sections = ['projects','math-atlas','cad-pga','linker','gmail-agent','dialtone','guitar-tabs','web-code','test-repo']
+  function openProject() {
+    if (sections.includes(location.hash.slice(1))) {
+      location.replace('/projects.html' + location.search + location.hash)
+    }
+  }
+  openProject()
+  addEventListener('hashchange', openProject)
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/service-worker.js')
+</script>
+<link rel="icon" href="/math-atlas/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/math-atlas/atlas.css">
+</head>
+<body class="overview">
+<canvas aria-label="Math Atlas. Choose a symbol. Zoom in or press Enter for the animation and again for the film. Escape zooms out."></canvas>
+<header><h1>Math Atlas</h1><p id="math"></p><div id="next"></div></header>
+<footer class="hint" aria-live="polite"></footer>
+<input id="search" type="search" aria-label="Search Math Atlas" placeholder="Search concepts, simulators and films" autocomplete="off" spellcheck="false">
+<video muted playsinline preload="metadata" aria-label="Weld application"></video>
+<div id="sample"></div>
+<noscript>Math Atlas requires JavaScript. <a href="/projects.html">View Tim Cash’s projects</a></noscript>
+<script type="module" src="/math-atlas/atlas.js?home=1"></script>
+</body>
+</html>
