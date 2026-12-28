@@ -26,6 +26,8 @@ dialog::backdrop{background:#030910af;backdrop-filter:blur(5px)}header,footer,la
 dialog .logo{font-size:32px}dialog p{font-size:14px;color:#c0cde0;line-height:1.45}
 dl{font-size:14px;line-height:1.55;margin:20px 0}dl>div{padding:5px 0;border-bottom:1px solid #d1e6ff19}dd{margin:0;text-align:right;color:#95dcff;font-weight:630}
 label{padding:5px 0;cursor:pointer}input{accent-color:#70cbff;width:19px;height:19px;margin:0}
+.levels{display:flex;gap:18px}.levels label{flex:1;min-width:0;font-size:14px;gap:8px}
+.levels input{width:100%;min-width:0;height:28px}
 #resume{background:#bce7ff;color:#061526;width:100%;font-size:15px;height:44px;margin:21px 0 18px}
 footer{font-size:13px;color:#b5c4d6;justify-content:center;gap:14px;flex-wrap:wrap}
 #touch{position:fixed;inset:0;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -65,9 +67,11 @@ body.play #dock{left:74%}body.play #dock span{display:none}body.play #dock butto
 <label>Auto-aim and fire <input id="aim" type="checkbox" checked></label>
 <label>Pip tutorial <input id="pip" type="checkbox" checked></label>
 <label>Sound <input id="sound" type="checkbox"></label>
+<div class="levels"><label>Effects <input type="range" id="effects" value="90"></label>
+<label>Music <input type="range" id="music" value="65"></label></div>
 <button id="resume">Resume game</button>
 <footer><a href="https://github.com/timcash/bottown/releases/latest">Download</a><a href="/math-atlas/">Math Atlas</a><a href="/projects.html">Projects</a><a href="/bottown/notices.txt">Credits</a></footer>
 </dialog>
-<script type="module" src="/bottown/ui-42b393913d4170b3.js"></script>
+<script type="module" src="/bottown/ui-c126af404e9b7933.js"></script>
 </body>
 </html>
