@@ -3,34 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090909">
-<title>Math Atlas · Tim Cash</title>
-<meta name="description" content="Explore Tim Cash’s interactive map of mathematics. Zoom from geometric algebra and heat flow into animated lessons, physics experiments and welding simulations.">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<script>
-  // Preserve shared links to the original project index.
-  const sections = ['projects','math-atlas','cad-pga','linker','gmail-agent','dialtone','guitar-tabs','web-code','test-repo']
-  function openProject() {
-    if (sections.includes(location.hash.slice(1))) {
-      location.replace('/projects.html' + location.search + location.hash)
-    }
-  }
-  openProject()
-  addEventListener('hashchange', openProject)
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/service-worker.js')
-</script>
-<link rel="icon" href="/math-atlas/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/math-atlas/atlas.css">
+<title>Bottown · Tim Cash</title>
+<meta name="theme-color" content="#060b15">
+<meta name="description" content="Pilot a mech through destructible cities, raid caves for weapons and hunt the boss on three planets. Play Bottown in your browser.">
+<link rel="icon" href="/bottown/mech.svg">
+<link rel="manifest" href="/bottown/game.webmanifest">
+<style>
+*{box-sizing:border-box}html,body{background:#060b15;color:#f8fbff;margin:0;width:100%;height:100%;overscroll-behavior:none;overflow:hidden;color-scheme:dark;font:15px system-ui,sans-serif}
+button,a{cursor:pointer;color:inherit;touch-action:manipulation}button{display:flex;align-items:center;justify-content:center;gap:8px;font:600 13px system-ui;border:0;background:none;padding:0;min-width:38px;height:38px;border-radius:7px}
+button:focus-visible,a:focus-visible{outline:2px solid #75d8ff}button:hover{background:#ffffff21}
+[hidden]{display:none!important}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#dock{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;translate:-50% 0;display:flex;align-items:center;padding:3px;border:1px solid #ffffff27;background:#07111fe6;border-radius:10px;box-shadow:0 3px 18px #0003;transition:opacity .25s;user-select:none}
+#dock button+button{border-left:1px solid #ffffff17}#dock button:has(span){padding:0 13px}
+body.quiet #dock:not(:hover,:focus-within){opacity:0;pointer-events:none}
+#status{position:fixed;inset:0;background:#060b15;display:grid;align-content:center;justify-items:center;text-align:center;padding:25px;gap:20px}
+#status>p{margin:0;max-width:450px;line-height:1.6;color:#b5d3ea}
+.logo{font:italic 1000 clamp(31px,6vw,70px)/1 system-ui;letter-spacing:-.065em;display:flex;align-items:center;margin:0}
+.logo:before{content:"";display:inline-block;background:#fd593d;transform:skew(-16deg);width:.13em;height:.72em;margin:0 .54em 0 .12em;box-shadow:.19em 0 #fd593d,.38em 0 #fd593d}
+dialog{background:#0b1320f7;color:white;max-width:min(92vw,475px);width:100%;max-height:92dvh;padding:26px;border:1px solid #a4c6f039;border-radius:17px;box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#030910af;backdrop-filter:blur(5px)}header,footer,label,dl>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+dialog .logo{font-size:32px}dialog p{font-size:14px;color:#c0cde0;line-height:1.45}
+dl{font-size:14px;line-height:1.55;margin:20px 0}dl>div{padding:5px 0;border-bottom:1px solid #d1e6ff19}dd{margin:0;text-align:right;color:#95dcff;font-weight:630}
+label{padding:5px 0;cursor:pointer}input{accent-color:#70cbff;width:19px;height:19px;margin:0}
+#resume{background:#bce7ff;color:#061526;width:100%;font-size:15px;height:44px;margin:21px 0 18px}
+footer{font-size:13px;color:#b5c4d6;justify-content:center;gap:14px;flex-wrap:wrap}
+#touch{position:fixed;inset:0;pointer-events:none;user-select:none;-webkit-user-select:none}
+#touch button,#stick{position:absolute;pointer-events:auto;touch-action:none;background:#07101fa6;border:1px solid #d7f2ff8c;box-shadow:0 2px 6px #0004;border-radius:50%;width:52px;height:52px;font-size:11px}
+#stick{bottom:max(32px,env(safe-area-inset-bottom));left:max(24px,env(safe-area-inset-left));width:112px;height:112px;display:grid;place-items:center}
+#stick i{width:45px;height:45px;border-radius:50%;background:#e0f7ffbf}
+body.play #dock{left:74%}body.play #dock span{display:none}body.play #dock button:has(span){padding:0 8px}
+#actions{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(23px,env(safe-area-inset-bottom));width:172px;height:148px}
+#touch button.active{background:#1681bf}#touch button:nth-child(1){right:0;bottom:0}#touch button:nth-child(2){right:0;bottom:64px}#touch button:nth-child(3){right:63px;bottom:0}#touch button:nth-child(4){right:63px;bottom:64px}
+@media(max-width:740px),(max-height:490px){#dock span{display:none}#dock{top:max(6px,env(safe-area-inset-top))}#dock button:has(span){padding:0 9px}dialog{padding:16px}}
+@media(orientation:portrait) and (max-width:700px){#dock{top:11%;}body.play #dock{top:16%;left:50%}
+#actions{bottom:max(61px,env(safe-area-inset-bottom));right:13px}
+#stick{bottom:max(77px,env(safe-area-inset-bottom));left:15px}}
+</style>
 </head>
-<body class="overview">
-<canvas aria-label="Math Atlas. Choose a symbol. Zoom in or press Enter for the animation and again for the film. Escape zooms out."></canvas>
-<header><h1>Math Atlas</h1><p id="math"></p><div id="next"></div></header>
-<footer class="hint" aria-live="polite"></footer>
-<input id="search" type="search" aria-label="Search Math Atlas" placeholder="Search concepts, simulators and films" autocomplete="off" spellcheck="false">
-<video muted playsinline preload="metadata" aria-label="Weld application"></video>
-<div id="sample"></div>
-<noscript>Math Atlas requires JavaScript. <a href="/projects.html">View Tim Cash’s projects</a></noscript>
-<script type="module" src="/math-atlas/atlas.js?home=1"></script>
+<body>
+<canvas aria-label="Bottown. Move with WASD to take over from the AI. Press P for controls."></canvas>
+<div id="status"><h1 class="logo">BOTTOWN</h1><p id="message">Loading the campaign…</p><a hidden id="fallback" href="https://github.com/timcash/bottown/releases/latest">Download Bottown</a><noscript>Please enable JavaScript to play.</noscript></div>
+<nav id="dock" hidden aria-label="Game controls">
+<button id="help" aria-label="Pause and show controls" title="Pause and show controls (P)"><svg viewBox="0 0 24 24"><path d="M6 6h12q3 0 4 11 0 4-6-2H8q-6 6-6 2Q3 6 6 6Z"/><path d="M6 10h4m-2-2v4m7-1h.2m2.8-2h.2"/></svg><span>Controls</span></button>
+<button id="audio" aria-label="Enable sound" title="Sound (M)"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9Z"/><path id="waves" d="M17 9l5 6m0-6-5 6"/></svg></button>
+<button id="expand" title="Fullscreen (G)" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path id="corners" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span>Fullscreen</span></button>
+</nav>
+<div id="touch" hidden><div id="stick" aria-label="Move"><i></i></div><div id="actions"><button data-key="70">Skill</button><button data-key="5">Swarm</button><button data-key="67">Dash</button><button data-key="6">Shield</button></div></div>
+<dialog id="pause" aria-label="Bottown controls">
+<header><h2 class="logo">BOTTOWN</h2><button id="close" aria-label="Close controls"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button></header>
+<p>Move to take over from the AI. Push north, defeat the base guards and hunt the boss. Find new weapons in caves.</p>
+<dl id="keyboard">
+<div><dt>Move · Dash</dt><dd>W A S D · C</dd></div>
+<div><dt>Aim and fire · Skill</dt><dd>Arrows or click · F</dd></div>
+<div><dt>Shield · Missiles</dt><dd>Space · Shift</dd></div>
+<div><dt>Cycle target · Zoom</dt><dd>Q / E · Scroll</dd></div>
+<div><dt>Fullscreen · Sound · Pause</dt><dd>G · M · P</dd></div>
+</dl>
+<p id="mobileHelp" hidden>Use the left stick to move. Drag on the battlefield to aim and fire. Rotate your phone for a wider view.</p>
+<p id="padHelp" hidden>Left stick moves, right stick aims. LT dashes, RT uses your trigger skill. LB shields, RB launches missiles. Start pauses.</p>
+<label>Auto-aim and fire <input id="aim" type="checkbox" checked></label>
+<label>Pip tutorial <input id="pip" type="checkbox" checked></label>
+<label>Sound <input id="sound" type="checkbox"></label>
+<button id="resume">Resume game</button>
+<footer><a href="https://github.com/timcash/bottown/releases/latest">Download</a><a href="/math-atlas/">Math Atlas</a><a href="/projects.html">Projects</a><a href="/bottown/notices.txt">Credits</a></footer>
+</dialog>
+<script type="module" src="/bottown/ui-fe0928862698a5de.js"></script>
 </body>
 </html>

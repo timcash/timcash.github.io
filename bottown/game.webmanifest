@@ -1,0 +1,6 @@
+{
+  "name": "Bottown", "short_name": "Bottown", "id": "/bottown/",
+  "start_url": "/", "scope": "/", "display": "fullscreen",
+  "background_color": "#060b15", "theme_color": "#060b15",
+  "icons": [{"src":"/bottown/mech.svg","type":"image/svg+xml","sizes":"any"}]
+}

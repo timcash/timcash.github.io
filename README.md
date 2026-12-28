@@ -1,6 +1,10 @@
-# Math Atlas · Tim Cash
+# Bottown · Tim Cash
 
-The homepage opens [Math Atlas](https://timcash.github.io/). Search for geometric product, diffusion length or springback and zoom in to follow the connections from mathematical ideas to simulations. The graph, scripts and videos are served from the [Math Atlas project](https://github.com/timcash/math-atlas).
+[Play Bottown](https://timcash.github.io/) in a browser with WebGL 2 and WebAssembly. The AI starts the campaign. Move with WASD, a controller or the touch stick to take control. Press G or use the fullscreen button. Press P to pause and see controls, M to toggle sound. Your pilot is saved in this browser.
+
+[Download the desktop game](https://github.com/timcash/bottown/releases/latest) · [Third-party notices](bottown/notices.txt)
+
+[Explore Math Atlas](https://timcash.github.io/math-atlas/), the former homepage, or visit [the project index](https://timcash.github.io/projects.html).
 
 ## Links
 

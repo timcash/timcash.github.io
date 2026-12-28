@@ -1,4 +1,4 @@
-const CACHE_NAME = "timcash-project-index-v3";
+const CACHE_NAME = "timcash-project-index-v4";
 const APP_SHELL = [
   "/projects.html",
   "/README.md",
@@ -45,8 +45,8 @@ self.addEventListener("fetch", (event) => {
   }
 
   const url = new URL(request.url);
-  // Let the separate Math Atlas deployment serve video range requests directly.
-  if (url.origin !== self.location.origin || url.pathname.startsWith("/math-atlas/")) {
+  // Leave independent apps to their own caches and deployment lifecycle.
+  if (url.origin !== self.location.origin || url.pathname.startsWith("/math-atlas/") || url.pathname.startsWith("/bottown/")) {
     return;
   }
 
