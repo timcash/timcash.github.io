@@ -6,6 +6,10 @@ The homepage has two full-screen sections. Use the project arrows or scroll betw
 
 [Portal](https://github.com/timcash/portal) checks direct peer connections. [Download the host CLI and daemon](https://github.com/timcash/portal/releases/latest) or [set up the developer CLI](https://github.com/timcash/portal#develop).
 
+[Watch the connection demo](https://timcash.github.io/portal.mp4?v=ca16f80a14dd). The globe illustrates one possible route through two networks. Its locations and routing paths are illustrative. The terminal results come from a local test. A distributed hash table (DHT) helps one host find the other. Both send outbound UDP probes to establish a path through their routers. Once connected, the two hosts exchange data directly.
+
+Globe geometry uses [H3](https://h3geo.org/docs/core-library/overview/) and [Natural Earth land via World Atlas](https://github.com/topojson/world-atlas).
+
 ## BOT TOWN
 
 [Play BOT TOWN](https://timcash.github.io/play.html) in a browser with WebGL 2 and WebAssembly. The AI starts the campaign. Move with WASD, a controller or the touch stick to take control. Press G or use the fullscreen button. Press P to pause and see controls, M to toggle sound. Your pilot is saved in this browser.

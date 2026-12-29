@@ -137,24 +137,29 @@ html{scroll-snap-type:y proximity;scroll-behavior:smooth}
 .switch{display:flex;align-items:center;gap:10px;padding:0 15px;min-height:39px;border:1px solid #ffffff57;background:#0d121cb3;border-radius:22px;font-size:14px;font-weight:600}
 .switch svg{font-size:17px}
 .switch:hover{border-color:white;background:#1e2834}
-#portal,#host-guide{--hot:#66f4e4}
-#portal{background:radial-gradient(ellipse at 81% 40%,#102e42,transparent 55%),#050b11;overflow:clip}
-#portal .brand svg{color:var(--hot)}
-#portal .play{box-shadow:0 5px 40px #26ffd215}
-#portal .play:hover{background:#9bfff6}
+#portal,#host-guide{--hot:#ffda56}
+#portal .tag:before{background:#ff5a52}
+#portal .card:not(.match){background:linear-gradient(115deg,#242424,#151515)}
+#portal .play,#host-guide .play{background:#f3f3f3;box-shadow:none}
+#portal .switch,#portal .round{background:#131313}
+#portal .brand svg ellipse:first-child{stroke:#ff5a52}
+#portal .brand svg ellipse:last-child{stroke:#ffda56}
+#portal{background:radial-gradient(ellipse at 81% 40%,#191919,transparent 55%),#080808;overflow:clip}
+#portal .brand svg{color:#eee}
+#portal .play:hover{background:#ffda56}
 #portal .row:hover,#portal .guide:hover,#portal .trailer-link:hover,#portal .version:hover{color:var(--hot)}
-#portal .match{background:linear-gradient(115deg,#103b3a,#0b2229)}
-#portal .match small{color:#acddd9}
+#portal .match{background:linear-gradient(115deg,#272727,#171717)}
+#portal .match small{color:#ddd}
 #portal .card{backdrop-filter:blur(8px)}
 #portal .trailer-link svg{width:21px}
-#portal h2.wordmark{font:900 clamp(78px,10vw,180px)/.85 Arial,Helvetica,sans-serif;letter-spacing:-.072em;margin:clamp(20px,3vh,40px) 0 0 -.045em;color:#effffe}
+#portal h2.wordmark{font:900 clamp(78px,10vw,180px)/.85 Arial,Helvetica,sans-serif;letter-spacing:-.072em;margin:clamp(20px,3vh,40px) 0 0 -.045em;color:#f9f9f9}
 #portal .copy{max-width:23em}
 #portal .intro{margin:auto 0;padding:clamp(48px,9vh,150px) 0}
-#tunnel{position:absolute;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
-#host-guide{max-width:min(92vw,550px);padding:24px;background:#0b151e}
-#host-guide p{color:#cdd8df;line-height:1.5;margin-top:16px}
+#tunnel{filter:grayscale(1);position:absolute;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
+#host-guide{max-width:min(92vw,550px);padding:24px;background:#141414}
+#host-guide p{color:#ddd;line-height:1.5;margin-top:16px}
 #host-guide a{color:var(--hot);text-decoration:underline}
-#host-guide pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 var(--mono);border-radius:8px;padding:14px;background:#050a0e;color:#c8fff5;user-select:all}
+#host-guide pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 var(--mono);border-radius:8px;padding:14px;background:#080808;color:#fff;user-select:all}
 #host-guide .play{min-height:44px;font-size:15px}
 @media(max-width:900px){#portal h2.wordmark{font-size:12vw}#portal .copy{max-width:20em}}
 @media(max-width:650px),(max-aspect-ratio:4/5){
@@ -197,7 +202,7 @@ html{scroll-snap-type:y proximity;scroll-behavior:smooth}
 @media(max-width:380px){
  #portal .card small{white-space:normal}
 }
-#portal .card small b{font-weight:600;color:#efffff;white-space:nowrap}
+#portal .card small b{font-weight:600;color:#fff;white-space:nowrap}
 #portal .match small b{color:var(--hot)}
 @media(max-width:525px){#portal .card .arrow{display:none}#portal .card small{white-space:normal}}
 #portal-demo{position:absolute;z-index:-1;top:42%;left:74%;transform:translate(-50%,-50%);width:min(49vw,79svh);aspect-ratio:5/4;pointer-events:none;mix-blend-mode:screen;opacity:0}
@@ -285,7 +290,7 @@ html{scroll-snap-type:y proximity;scroll-behavior:smooth}
 </section>
 <section id="portal" class="project" aria-label="Portal">
 <canvas aria-hidden="true" id="tunnel"></canvas>
-<video muted playsinline loop disablepictureinpicture preload="none" id="portal-demo" aria-label="Both hosts run portal id. Copy B’s public key into portal listen on A, then paste A’s key into portal dial on B. Both verify the same session and 64 round trips."></video>
+<video muted playsinline loop disablepictureinpicture preload="none" id="portal-demo" aria-label="Two hosts exchange public keys. An illustrative H3 globe shows discovery through a distributed directory, outbound UDP probes through both routers, and direct traffic. Host A is red and Host B is yellow. The terminal session verifies 64 round trips with no data relay attempts."></video>
 <div class="shell">
 <header>
 <div class="brand">
@@ -466,7 +471,7 @@ function syncFilm(){
     if(!navigator.onLine||demo.error||reduced.matches&&!filmWanted)el('portal').classList.remove('with-film')
     return
   }
-  if(!demo.src)demo.src='/portal.mp4'
+  if(!demo.src)demo.src='/portal.mp4?v=ca16f80a14dd'
   demo.muted=true
   demo.play().catch(filmState)
 }
