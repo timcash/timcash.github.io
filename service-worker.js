@@ -1,3 +1,7 @@
+// Generated with the game. The launcher, code and audio ship as a unit.
+const GAME_CACHE = "bottown-014306ccdb5d0f14";
+const GAME_FILES = ["/bottown/mech.svg", "/bottown/game.webmanifest", "/bottown/mech-180.png", "/bottown/mech-192.png", "/bottown/mech-512.png", "/bottown/mech-maskable.png", "/bottown/game-97889140dc0ca242.wasm", "/bottown/ui-7167d9c50bd4ca43.js", "/bottown/stream-54b2678bb05724bf.js", "/bottown/notices.txt"];
+const GAME_UI = "/bottown/ui-7167d9c50bd4ca43.js";
 const CACHE_NAME = "timcash-project-index-v4";
 const APP_SHELL = [
   "/projects.html",
@@ -13,29 +17,47 @@ const APP_SHELL = [
   "/icons/pwa-maskable-512.png"
 ];
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches
-      .open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting())
-  );
+async function installGame() {
+  const cache = await caches.open(GAME_CACHE);
+  const requests = ["/", ...GAME_FILES].map(path => new Request(path, {cache:"reload"}));
+  // A CDN can serve HTML from the previous release during a rollout.
+  // Never replace the working offline copy with a mismatched set.
+  const landing = await fetch(requests[0]);
+  if (!landing.ok || !(await landing.clone().text()).includes(GAME_UI)) {
+    throw new Error("Waiting for the matching Bottown home page");
+  }
+  await cache.addAll(requests.slice(1));
+  await cache.put("/", landing);
+}
+
+self.addEventListener("install", event => {
+  event.waitUntil(installGame().then(() => self.skipWaiting()));
+  // The projects index is optional on standalone game hosts.
+  if (self.location.hostname === "timcash.github.io") {
+    event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).catch(() => {}));
+  }
 });
 
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches
-      .keys()
-      .then((cacheNames) =>
-        Promise.all(
-          cacheNames
-            .filter((cacheName) => cacheName.startsWith("timcash-project-index-") && cacheName !== CACHE_NAME)
-            .map((cacheName) => caches.delete(cacheName))
-        )
-      )
-      .then(() => self.clients.claim())
-  );
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    for (const key of await caches.keys()) {
+      if ((key.startsWith("bottown-") && key !== GAME_CACHE) ||
+          (key.startsWith("timcash-project-index-") && key !== CACHE_NAME)) {
+        await caches.delete(key);
+      }
+    }
+    await self.clients.claim();
+  })());
 });
+
+async function play(request, key) {
+  const cache = await caches.open(GAME_CACHE);
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  const response = await fetch(request);
+  if (response.ok && key !== "/") await cache.put(key, response.clone());
+  return response;
+}
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
@@ -45,10 +67,14 @@ self.addEventListener("fetch", (event) => {
   }
 
   const url = new URL(request.url);
-  // Leave independent apps to their own caches and deployment lifecycle.
-  if (url.origin !== self.location.origin || url.pathname.startsWith("/math-atlas/") || url.pathname.startsWith("/bottown/")) {
+  if (url.origin !== self.location.origin || url.pathname.startsWith("/math-atlas/")) return;
+  const home = request.mode === "navigate" && (url.pathname === "/" || url.pathname === "/index.html");
+  if (home || GAME_FILES.includes(url.pathname)) {
+    event.respondWith(play(request, home ? "/" : url.pathname));
     return;
   }
+  // A still-open older session can request an earlier audio processor.
+  if (url.pathname.startsWith("/bottown/")) return;
 
   if (request.mode === "navigate") {
     event.respondWith(handleNavigation(request));

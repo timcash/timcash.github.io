@@ -1,6 +1,19 @@
 {
-  "name": "Bottown", "short_name": "Bottown", "id": "/bottown/",
-  "start_url": "/", "scope": "/", "display": "fullscreen",
-  "background_color": "#060b15", "theme_color": "#060b15",
-  "icons": [{"src":"/bottown/mech.svg","type":"image/svg+xml","sizes":"any"}]
+  "name": "Bottown",
+  "short_name": "Bottown",
+  "description": "Pilot a mech, raid caves and hunt the boss across three planets.",
+  "id": "/bottown/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#060b15",
+  "theme_color": "#060b15",
+  "categories": ["games"],
+  "icons": [
+    {"src":"/bottown/mech-192.png","type":"image/png","sizes":"192x192"},
+    {"src":"/bottown/mech-512.png","type":"image/png","sizes":"512x512"},
+    {"src":"/bottown/mech-maskable.png","type":"image/png","sizes":"512x512","purpose":"maskable"}
+  ]
 }

@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bottown · Tim Cash</title>
+<meta name="application-name" content="Bottown">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bottown">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" sizes="180x180" href="/bottown/mech-180.png">
 <meta name="theme-color" content="#060b15">
 <meta name="description" content="Pilot a mech through destructible cities, raid caves for weapons and hunt the boss on three planets. Play Bottown in your browser.">
 <link rel="icon" href="/bottown/mech.svg">
@@ -23,6 +29,9 @@ body.quiet #dock:not(:hover,:focus-within){opacity:0;pointer-events:none}
 .logo:before{content:"";display:inline-block;background:#fd593d;transform:skew(-16deg);width:.13em;height:.72em;margin:0 .54em 0 .12em;box-shadow:.19em 0 #fd593d,.38em 0 #fd593d}
 dialog{background:#0b1320f7;color:white;max-width:min(92vw,475px);width:100%;max-height:92dvh;padding:26px;border:1px solid #a4c6f039;border-radius:17px;box-shadow:0 20px 60px #0006}
 dialog::backdrop{background:#030910af;backdrop-filter:blur(5px)}header,footer,label,dl>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#install{margin-left:auto;gap:5px;color:#bce7ff;border:1px solid #89d0ff55;padding:0 10px}
+#installHelp{padding:10px 12px;background:#183146;border-radius:9px;color:#eaf6ff}
+@media(max-width:380px){header{gap:4px}dialog header .logo{font-size:24px}#install{padding:0 6px}}
 dialog .logo{font-size:32px}dialog p{font-size:14px;color:#c0cde0;line-height:1.45}
 dl{font-size:14px;line-height:1.55;margin:20px 0}dl>div{padding:5px 0;border-bottom:1px solid #d1e6ff19}dd{margin:0;text-align:right;color:#95dcff;font-weight:630}
 label{padding:5px 0;cursor:pointer}input{accent-color:#70cbff;width:19px;height:19px;margin:0}
@@ -53,7 +62,10 @@ body.play #dock{left:74%}body.play #dock span{display:none}body.play #dock butto
 </nav>
 <div id="touch" hidden><div id="stick" aria-label="Move"><i></i></div><div id="actions"><button data-key="70">Skill</button><button data-key="5">Swarm</button><button data-key="67">Dash</button><button data-key="6">Shield</button></div></div>
 <dialog id="pause" aria-label="Bottown controls">
-<header><h2 class="logo">BOTTOWN</h2><button id="close" aria-label="Close controls"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button></header>
+<header><h2 class="logo">BOTTOWN</h2>
+<button id="install" aria-label="Install Bottown" aria-expanded="false" aria-controls="installHelp"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Install</button>
+<button id="close" aria-label="Close controls"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button></header>
+<p id="installHelp" hidden></p>
 <p>Move to take over from the AI. Push north, defeat the base guards and hunt the boss. Find new weapons in caves.</p>
 <dl id="keyboard">
 <div><dt>Move · Dash</dt><dd>W A S D · C</dd></div>
@@ -72,6 +84,6 @@ body.play #dock{left:74%}body.play #dock span{display:none}body.play #dock butto
 <button id="resume">Resume game</button>
 <footer><a href="https://github.com/timcash/bottown/releases/latest">Download</a><a href="/math-atlas/">Math Atlas</a><a href="/projects.html">Projects</a><a href="/bottown/notices.txt">Credits</a></footer>
 </dialog>
-<script type="module" src="/bottown/ui-c126af404e9b7933.js"></script>
+<script type="module" src="/bottown/ui-7167d9c50bd4ca43.js"></script>
 </body>
 </html>
