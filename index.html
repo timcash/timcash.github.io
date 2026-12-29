@@ -29,8 +29,9 @@ a:focus-visible,button:focus-visible{outline:3px solid white;outline-offset:5px}
 svg{display:block;width:1em;height:1em;fill:currentColor;flex:none}
 .line{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 [hidden]{display:none!important}
-#scene{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#080a0d;pointer-events:none}
-#scene video{position:absolute;inset:0;width:125%;height:100%;object-fit:cover;object-position:35% center}
+#scene{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#080a0d;pointer-events:none}
+#scene video,#portal-demo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#scene video{object-position:center}
 #scene:before,#scene:after{content:"";position:absolute;inset:0;z-index:1}
 #scene:before{background:linear-gradient(90deg,#080a0dc9 0%,#080a0da8 27%,#080a0d38 57%,transparent 78%),linear-gradient(0deg,#080a0dde 0%,#080a0d80 22%,#080a0d14 44%,transparent 78%,#080a0d9e 100%)}
 #scene:after{opacity:.15;background:repeating-linear-gradient(transparent 0 2px,#050505 2px 3px)}
@@ -92,7 +93,7 @@ dialog h2{font-size:19px;letter-spacing:-.02em}
  h1{width:56vw}.shell{padding-bottom:max(28px,env(safe-area-inset-bottom))}.copy{max-width:22em}
 }
 @media(max-aspect-ratio:4/5){
- #scene video{width:100%;object-position:50% 34%}
+ #scene video{object-position:50% 34%}
  #scene:before{background:linear-gradient(0deg,#080a0dd9 0%,#080a0dbc 32%,#080a0db5 46%,#080a0d52 62%,#080a0d06 78%,#080a0da8 100%)}
  .shell{--pad:6vw;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(25px,env(safe-area-inset-bottom))}
  main{padding:clamp(160px,24svh,340px) 0 clamp(32px,5vh,60px)}
@@ -133,7 +134,6 @@ dialog h2{font-size:19px;letter-spacing:-.02em}
 html{scroll-snap-type:y proximity;scroll-behavior:smooth}
 .project{position:relative;isolation:isolate;scroll-snap-align:start}
 .shell{min-height:100dvh}
-#scene{position:absolute}
 .switch{display:flex;align-items:center;gap:10px;padding:0 15px;min-height:39px;border:1px solid #ffffff57;background:#0d121cb3;border-radius:22px;font-size:14px;font-weight:600}
 .switch svg{font-size:17px}
 .switch:hover{border-color:white;background:#1e2834}
@@ -183,19 +183,17 @@ html{scroll-snap-type:y proximity;scroll-behavior:smooth}
 }
 @media(max-width:370px){#portal .version{display:none}.switch{font-size:12px;padding:0 9px}.controls{gap:7px}}
 @media(max-height:600px) and (orientation:landscape){
- #portal .intro{padding:18px 0}
+ #portal .intro{padding:14px 0}
  #portal h2.wordmark{font-size:10vw;margin-top:14px}
  #portal .copy{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-height:740px) and (orientation:portrait){
- #portal .intro{padding:21svh 0 3svh}
  #portal .copy{margin-top:12px;font-size:15px;line-height:1.4}
  #portal .actions{margin-top:16px}
 }
 @media(max-height:625px) and (orientation:portrait){
  .shell{padding-bottom:14px;padding-top:12px}
- #portal .intro{padding:19svh 0 2svh}
  #portal .copy{margin-top:10px;font-size:14px;line-height:1.35}
  #portal .actions{margin-top:10px}
  #portal .trailer-link{height:42px}
@@ -208,22 +206,42 @@ html{scroll-snap-type:y proximity;scroll-behavior:smooth}
 #portal .card small b{font-weight:600;color:#fff;white-space:nowrap}
 #portal .match small b{color:var(--hot)}
 @media(max-width:525px){#portal .card .arrow{display:none}#portal .card small{white-space:normal}}
-#portal-demo{position:absolute;z-index:-1;top:42%;left:74%;transform:translate(-50%,-50%);width:min(49vw,79svh);aspect-ratio:5/4;pointer-events:none;mix-blend-mode:screen;opacity:0}
+/* The background extends beneath the header, introduction and downloads. */
+#portal-demo{z-index:-1;object-position:70% 29%;opacity:0}
 #portal-demo,#tunnel{transition:opacity .55s ease}
 #portal.with-film #tunnel{opacity:0}
 #portal.with-film #portal-demo{opacity:1}
+#portal:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(90deg,#06070899,transparent 49%),linear-gradient(0deg,#050609b5,transparent 27%,transparent 87%,#04050680)}
+#portal .shell{position:relative;text-shadow:0 2px 7px #000c}
+#portal .intro{text-shadow:0 2px 8px #000,0 0 24px #0008}
+#portal .play{text-shadow:none}
 @media(max-width:650px),(max-aspect-ratio:4/5){
- #portal-demo{left:50%;top:22%;width:min(97vw,39svh)}
  #portal-github{display:none}
 }
-@media(max-height:740px) and (orientation:portrait){
- #portal-demo{top:19%;width:min(97vw,30svh)}
+@media(min-aspect-ratio:4/5) and (max-aspect-ratio:6/5){
+ #portal-demo{object-position:75% 42%}
+ #portal h2.wordmark{font-size:8.8vw}
+ #portal .copy{max-width:32vw}
+ #portal .actions{flex-wrap:wrap;max-width:35vw;gap:12px}
+ #portal .intro{padding:24px 0}
 }
-@media(max-height:625px) and (orientation:portrait){
- #portal-demo{top:18%;width:min(97vw,26svh)}
+@media(max-aspect-ratio:4/5){
+ #portal .intro{padding:max(calc(38svh - 40px),calc(66vw - 46px)) 0 2svh}
+ #portal-demo{object-position:50% 4%}
+ #portal:before{background:linear-gradient(0deg,#040608ba,transparent 28%,#03040580 51%,transparent 67%,transparent 88%,#04050699)}
 }
-@media(max-height:600px) and (orientation:landscape){
- #portal-demo{left:75%;top:41%;width:min(48vw,76svh)}
+@media(max-aspect-ratio:4/5) and (min-aspect-ratio:2/3){
+ #portal h2.wordmark{font-size:12vw}
+ #portal .actions{margin-top:14px}
+}
+@media(max-aspect-ratio:4/5) and (max-height:700px){
+ #portal .shell{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+ #portal .intro{padding-bottom:10px}
+ #portal .actions{margin-top:12px}
+ #portal .play,#portal .trailer-link{min-height:44px;height:44px}
+}
+@media(max-aspect-ratio:4/5) and (max-height:650px){
+ #portal .copy{display:none}
 }
 @media(prefers-reduced-motion:reduce){#portal-demo,#tunnel{transition:none}}
 </style>
@@ -471,6 +489,12 @@ function filmState(){
   filmButton.setAttribute('aria-label',demo.paused?'Play Portal demo':'Pause Portal demo')
   el('film-icon').setAttribute('d',demo.paused?'M5 2 18 10 5 18Z':'M5 3h3v14H5zm7 0h3v14h-3z')
 }
+const mediumFilm=matchMedia('(max-aspect-ratio: 6/5)')
+function demoSource(){
+  if(portrait.matches)return '/portal-tall.mp4?v=0f367b03fafb'
+  if(mediumFilm.matches)return '/portal-square.mp4?v=cc70e7fb2ce5'
+  return '/portal-wide.mp4?v=f4cb94c65ba4'
+}
 function syncFilm(){
   filmButton.hidden=!navigator.onLine||!!demo.error
   if(!nearPortal||document.hidden||!filmWanted||!navigator.onLine||demo.error){
@@ -478,10 +502,16 @@ function syncFilm(){
     if(!navigator.onLine||demo.error||reduced.matches&&!filmWanted)el('portal').classList.remove('with-film')
     return
   }
-  if(!demo.src)demo.src='/portal.mp4?v=ca16f80a14dd'
+  const next=demoSource()
+  if(demo.getAttribute('src')!==next){
+    const time=demo.currentTime
+    demo.src=next
+    if(time)demo.currentTime=time
+  }
   demo.muted=true
   demo.play().catch(filmState)
 }
+for(const query of [portrait,mediumFilm])query.addEventListener('change',syncFilm)
 demo.onplaying=()=>{el('portal').classList.add('with-film');filmState()}
 demo.onpause=filmState
 demo.onerror=syncFilm
