@@ -3,7 +3,7 @@
   "short_name": "Bottown",
   "description": "Pilot a mech, raid caves and hunt the boss across three planets.",
   "id": "/bottown/",
-  "start_url": "/",
+  "start_url": "/play.html",
   "scope": "/",
   "display": "standalone",
   "display_override": ["fullscreen", "standalone"],

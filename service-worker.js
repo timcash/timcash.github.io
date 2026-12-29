@@ -1,6 +1,6 @@
 // Generated with the game. The launcher, code and audio ship as a unit.
-const GAME_CACHE = "bottown-014306ccdb5d0f14";
-const GAME_FILES = ["/bottown/mech.svg", "/bottown/game.webmanifest", "/bottown/mech-180.png", "/bottown/mech-192.png", "/bottown/mech-512.png", "/bottown/mech-maskable.png", "/bottown/game-97889140dc0ca242.wasm", "/bottown/ui-7167d9c50bd4ca43.js", "/bottown/stream-54b2678bb05724bf.js", "/bottown/notices.txt"];
+const GAME_CACHE = "bottown-5592c1163ce76882";
+const GAME_FILES = ["/play.html", "/bottown/combat.jpg", "/bottown/mech.svg", "/bottown/game.webmanifest", "/bottown/mech-180.png", "/bottown/mech-192.png", "/bottown/mech-512.png", "/bottown/mech-maskable.png", "/bottown/game-97889140dc0ca242.wasm", "/bottown/ui-7167d9c50bd4ca43.js", "/bottown/stream-54b2678bb05724bf.js", "/bottown/notices.txt"];
 const GAME_UI = "/bottown/ui-7167d9c50bd4ca43.js";
 const CACHE_NAME = "timcash-project-index-v4";
 const APP_SHELL = [
@@ -22,11 +22,13 @@ async function installGame() {
   const requests = ["/", ...GAME_FILES].map(path => new Request(path, {cache:"reload"}));
   // A CDN can serve HTML from the previous release during a rollout.
   // Never replace the working offline copy with a mismatched set.
-  const landing = await fetch(requests[0]);
-  if (!landing.ok || !(await landing.clone().text()).includes(GAME_UI)) {
+  const [landing, player] = await Promise.all([fetch(requests[0]),fetch(requests[1])]);
+  if (!landing.ok || !(await landing.clone().text()).includes('href="/play.html"') ||
+      !player.ok || !(await player.clone().text()).includes(GAME_UI)) {
     throw new Error("Waiting for the matching Bottown home page");
   }
-  await cache.addAll(requests.slice(1));
+  await cache.addAll(requests.slice(2));
+  await cache.put("/play.html", player);
   await cache.put("/", landing);
 }
 
