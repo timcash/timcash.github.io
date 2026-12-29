@@ -1,3 +1,29 @@
+terrain/docs/strata/Credits.md
+# Bottown · Earth map credits
+
+## Water and trees
+
+© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium
+
+Zanaga et al. (2022), [ESA WorldCover 10 m 2021 v200](https://doi.org/10.5281/zenodo.7254221), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Bottown reprojects, subsamples and quantizes the [original map](https://esa-worldcover.org/en/data-access) for regional estimates of permanent surface water, tree cover and mangroves. Water may include sea. Seasonal streams and individual trees may be absent.
+
+Made with Natural Earth. Public domain [rivers](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/) and [lakes](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/) at 1:10 million supply reference names and points. Lake Naivasha uses [Ramsar site 724](https://rsis.ramsar.org/ris/724). The water shading comes from WorldCover and coastal bathymetry.
+
+## Regional terrain
+
+Resampled from [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). [Provider credits](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) for these regions follow.
+
+* ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and funded under National Science Foundation awards 1043681, 1559691, and 1542736.
+* Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration.
+* United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
+
+## Globe
+
+[IGPP Earth Relief via Generic Mapping Tools](https://www.generic-mapping-tools.org/remote-datasets/earth-relief.html), earth_relief_10m_p, SRTM15+ v2.7, [Tozer et al. (2019)](https://doi.org/10.1029/2019EA000658). Cell geometry derived using [H3](https://github.com/uber/h3), © Uber Technologies, Inc., [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
+Occupations, combat objectives and battlefield layouts are fictional. The exaggerated relief and inferred heights are for game use only.
+
+
 LICENSE.blood
 MIT License
 

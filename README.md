@@ -1,8 +1,8 @@
-# Bottown · Tim Cash
+# BOT TOWN · Tim Cash
 
-[Play Bottown](https://timcash.github.io/) in a browser with WebGL 2 and WebAssembly. The AI starts the campaign. Move with WASD, a controller or the touch stick to take control. Press G or use the fullscreen button. Press P to pause and see controls, M to toggle sound. Your pilot is saved in this browser.
+[Play BOT TOWN](https://timcash.github.io/) in a browser with WebGL 2 and WebAssembly. The AI starts the campaign. Move with WASD, a controller or the touch stick to take control. Press G or use the fullscreen button. Press P to pause and see controls, M to toggle sound. Your pilot is saved in this browser.
 
-[Download the desktop game](https://github.com/timcash/bottown/releases/latest) · [Third-party notices](bottown/notices.txt)
+[Send feedback](https://github.com/timcash/bottown/issues) · [Download the desktop game](https://github.com/timcash/bottown/releases/latest) · [Third-party notices](bottown/notices.txt)
 
 [Explore Math Atlas](https://timcash.github.io/math-atlas/), the former homepage, or visit [the project index](https://timcash.github.io/projects.html).
 

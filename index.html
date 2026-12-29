@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bottown — Play online or download</title>
-<meta name="description" content="Pilot a mech across three planets in Bottown. Play in your browser or download for Windows, macOS, Linux and Steam Deck.">
+<title>BOT TOWN — Play online or download</title>
+<meta name="description" content="Pilot a mech through fortified cities in BOT TOWN. Play in your browser or download for Windows, macOS, Linux and Steam Deck.">
 <meta name="theme-color" content="#090b0e">
-<meta name="application-name" content="Bottown">
-<meta name="apple-mobile-web-app-title" content="Bottown">
+<meta name="application-name" content="BOT TOWN">
+<meta name="apple-mobile-web-app-title" content="BOT TOWN">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta property="og:title" content="Bottown — Isometric mech combat">
+<meta property="og:title" content="BOT TOWN — Isometric mech combat">
 <meta property="og:image" content="https://timcash.github.io/bottown/combat.jpg">
 <link rel="icon" href="/bottown/mech.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/bottown/mech-180.png">
@@ -157,24 +157,26 @@ dialog h2{font-size:19px;letter-spacing:-.02em}
 </header>
 <main>
 <div class="tag">Isometric mech combat</div>
-<h1 aria-label="Bottown">
-<svg role="img" aria-label="Bottown" viewBox="0 0 571 116">
+<h1 aria-label="BOT TOWN">
+<svg role="img" aria-label="BOT TOWN" viewBox="0 0 611 116">
 <g transform="translate(21,2) skewX(-10)" fill-rule="evenodd">
 <path d="M0 0h57l12 12v34L59 56l11 10v34l-12 12H0Zm27 21v24h15V21Zm0 44v26h16V65Z"/>
 <path id="o" d="M87 0h48l12 12v88l-12 12H87l-12-12V12Zm16 22v68h16V22Z"/>
-<path d="M152 0h67v24h-20v88h-28V24h-19Zm71 0h67v24h-20v88h-28V24h-19Z"/>
+<path d="M152 0h67v24h-20v88h-28V24h-19Z"/>
+<g transform="translate(40,0)">
+<path d="M223 0h67v24h-20v88h-28V24h-19Z"/>
 <use href="#o" x="220"/>
 <path d="M371 0h25l4 70 10-70h23l10 70 4-70h25l-11 112h-30l-10-59-10 59h-30Z"/>
 <path d="M477 0h25l21 55V0h26v112h-25l-21-54v54h-26Z"/>
-</g></svg>
+</g></g></svg>
 </h1>
-<p class="copy">Smash through cities, raid caves for weapons, and hunt down bosses across three planets.</p>
+<p class="copy">Smash through cities. Raid caves for new weapons. Hunt the boss before your cover gives way.</p>
 <div class="actions">
 <a class="play" href="/play.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.8a1.4 1.4 0 0 1 2.1-1.2l14 8.2a1.4 1.4 0 0 1 0 2.4l-14 8.2A1.4 1.4 0 0 1 5 20Z"/></svg>Play in browser</a>
-<button id="watch" class="trailer-link"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" class="line"/><path d="m11 8.8 8.6 5.2-8.6 5.2Z"/></svg>Watch trailer <span class="time">1:28</span></button>
+<button id="watch" class="trailer-link"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" class="line"/><path d="m11 8.8 8.6 5.2-8.6 5.2Z"/></svg>Watch preview <span class="time">0:38</span></button>
 </div>
 </main>
-<section aria-label="Download Bottown">
+<section aria-label="Download BOT TOWN">
 <div class="heading"><h2>Download</h2><a class="guide" href="https://github.com/timcash/bottown#install-and-play">Install guide <svg class="line" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg></a></div>
 <svg aria-hidden="true" width="0" height="0" style="display:none"><defs><symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol></defs></svg>
 <div class="platforms">
@@ -193,8 +195,8 @@ dialog h2{font-size:19px;letter-spacing:-.02em}
 </div>
 </section>
 </div>
-<dialog id="trailer" aria-label="Break the Line trailer"><header><h2>Break the Line</h2><button class="round" aria-label="Close trailer" onclick="this.closest('dialog').close()">✕</button></header><video id="movie" controls playsinline preload="none"></video></dialog>
-<dialog id="instructions"><header><h2>Install Bottown</h2><button class="round" aria-label="Close" onclick="this.closest('dialog').close()">✕</button></header><p></p></dialog>
+<dialog id="trailer" aria-label="BOT TOWN · Campaign preview trailer"><header><h2>BOT TOWN · Campaign preview</h2><button class="round" aria-label="Close trailer" onclick="this.closest('dialog').close()">✕</button></header><video id="movie" controls playsinline preload="none"></video></dialog>
+<dialog id="instructions"><header><h2>Install BOT TOWN</h2><button class="round" aria-label="Close" onclick="this.closest('dialog').close()">✕</button></header><p></p></dialog>
 <script type="module">
 const el=id=>document.getElementById(id)
 const ua=navigator.userAgent
@@ -228,7 +230,7 @@ install.onclick=async()=>{
   const dialog=el('instructions')
   const guide=ios?'Open this page in Safari and tap Share. Choose View More if needed, then Add to Home Screen. Leave Open as Web App on and tap Add.':
     /Android/i.test(ua)?'In Chrome, tap ⋮ → Add to Home screen → Install.':'In Chrome or Edge, use the install icon in the address bar. In Safari on Mac, choose File → Add to Dock.'
-  dialog.querySelector('p').textContent=guide+' Launch Bottown once online from the new icon to play offline.'
+  dialog.querySelector('p').textContent=guide+' Launch BOT TOWN once online from the new icon to play offline.'
   dialog.showModal()
 }
 const bg=el('back'),movie=el('movie'),trailer=el('trailer')
@@ -281,9 +283,10 @@ bg.onplay=bg.onpause=status
 el('watch').onclick=()=>{
   trailer.showModal()
   update()
-  if(!movie.src)movie.src='/bottown/break-the-line.mp4'
+  if(!movie.src)movie.src='/bottown/bot-town-preview.mp4'
   movie.play().catch(()=>{})
 }
+if(location.hash==="#preview")el("watch").click()
 trailer.onclose=()=>{movie.pause();movie.currentTime=0;update()}
 for(const dialog of document.querySelectorAll('dialog'))dialog.onclick=e=>{
   if(e.target===dialog){

@@ -1,7 +1,7 @@
 // Generated with the game. The launcher, code and audio ship as a unit.
-const GAME_CACHE = "bottown-b552c5642037134f";
-const GAME_FILES = ["/play.html", "/bottown/combat.jpg", "/bottown/mech.svg", "/bottown/game.webmanifest", "/bottown/mech-180.png", "/bottown/mech-192.png", "/bottown/mech-512.png", "/bottown/mech-maskable.png", "/bottown/game-97889140dc0ca242.wasm", "/bottown/ui-7167d9c50bd4ca43.js", "/bottown/stream-54b2678bb05724bf.js", "/bottown/notices.txt"];
-const GAME_UI = "/bottown/ui-7167d9c50bd4ca43.js";
+const GAME_CACHE = "bottown-8a53f13175bf1ba6";
+const GAME_FILES = ["/play.html", "/bottown/combat.jpg", "/bottown/mech.svg", "/bottown/game.webmanifest", "/bottown/mech-180.png", "/bottown/mech-192.png", "/bottown/mech-512.png", "/bottown/mech-maskable.png", "/bottown/game-caa1e65c054e31d0.wasm", "/bottown/ui-76d1eed33105784f.js", "/bottown/stream-54b2678bb05724bf.js", "/bottown/notices.txt"];
+const GAME_UI = "/bottown/ui-76d1eed33105784f.js";
 const CACHE_NAME = "timcash-project-index-v4";
 const APP_SHELL = [
   "/projects.html",
@@ -25,7 +25,7 @@ async function installGame() {
   const [landing, player] = await Promise.all([fetch(requests[0]),fetch(requests[1])]);
   if (!landing.ok || !(await landing.clone().text()).includes('href="/play.html"') ||
       !player.ok || !(await player.clone().text()).includes(GAME_UI)) {
-    throw new Error("Waiting for the matching Bottown home page");
+    throw new Error("Waiting for the matching BOT TOWN home page");
   }
   await cache.addAll(requests.slice(2));
   await cache.put("/play.html", player);
