@@ -444,9 +444,9 @@ el('copy-command').onclick=async function(){
   setTimeout(()=>this.textContent='Copy command',2200)
 }
 new IntersectionObserver(([game])=>{
-  gameVisible=game.isIntersecting
+  gameVisible=game.intersectionRatio>=0.05
   update()
-}).observe(el('bottown'))
+},{threshold:0.05}).observe(el('bottown'))
 
 // A static, projected bundle of paths between two circular endpoints.
 // Redraw only when the section changes size.
