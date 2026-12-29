@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BOT TOWN — Play online or download</title>
-<meta name="description" content="Pilot a mech through fortified cities in BOT TOWN. Play in your browser or download for Windows, macOS, Linux and Steam Deck.">
+<title>BOT TOWN &amp; Portal · Tim Cash</title>
+<meta name="description" content="Play BOT TOWN or explore Portal, a command-line tool for direct peer connections.">
 <meta name="theme-color" content="#090b0e">
 <meta name="application-name" content="BOT TOWN">
 <meta name="apple-mobile-web-app-title" content="BOT TOWN">
@@ -16,10 +16,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/bottown/mech-180.png">
 <link rel="manifest" href="/bottown/game.webmanifest">
 <script>
-  // Installed copies from the first release still start at the old root URL.
-  if(navigator.standalone||matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches)
-    location.replace('/play.html'+location.search)
-  else if(['projects','math-atlas','cad-pga','linker','gmail-agent','dialtone','guitar-tabs','web-code','test-repo'].includes(location.hash.slice(1)))
+  if(['projects','math-atlas','cad-pga','linker','gmail-agent','dialtone','guitar-tabs','web-code','test-repo'].includes(location.hash.slice(1)))
     location.replace('/projects.html'+location.search+location.hash)
 </script>
 <style>
@@ -133,9 +130,77 @@ dialog h2{font-size:19px;letter-spacing:-.02em}
  main{padding:21svh 0 24px}.copy{display:none}.tag{font-size:10px}.play{min-height:46px}h1{margin-top:12px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+.project{position:relative;isolation:isolate;scroll-snap-align:start}
+.shell{min-height:100dvh}
+#scene{position:absolute}
+.switch{display:flex;align-items:center;gap:10px;padding:0 15px;min-height:39px;border:1px solid #ffffff57;background:#0d121cb3;border-radius:22px;font-size:14px;font-weight:600}
+.switch svg{font-size:17px}
+.switch:hover{border-color:white;background:#1e2834}
+#portal,#host-guide{--hot:#66f4e4}
+#portal{background:radial-gradient(ellipse at 81% 40%,#102e42,transparent 55%),#050b11;overflow:clip}
+#portal .brand svg{color:var(--hot)}
+#portal .play{box-shadow:0 5px 40px #26ffd215}
+#portal .play:hover{background:#9bfff6}
+#portal .row:hover,#portal .guide:hover,#portal .trailer-link:hover,#portal .version:hover{color:var(--hot)}
+#portal .match{background:linear-gradient(115deg,#103b3a,#0b2229)}
+#portal .match small{color:#acddd9}
+#portal .card{backdrop-filter:blur(8px)}
+#portal .trailer-link svg{width:21px}
+#portal h2.wordmark{font:900 clamp(78px,10vw,180px)/.85 Arial,Helvetica,sans-serif;letter-spacing:-.072em;margin:clamp(20px,3vh,40px) 0 0 -.045em;color:#effffe}
+#portal .copy{max-width:23em}
+#portal .intro{margin:auto 0;padding:clamp(48px,9vh,150px) 0}
+#tunnel{position:absolute;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
+#host-guide{max-width:min(92vw,550px);padding:24px;background:#0b151e}
+#host-guide p{color:#cdd8df;line-height:1.5;margin-top:16px}
+#host-guide a{color:var(--hot);text-decoration:underline}
+#host-guide pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 var(--mono);border-radius:8px;padding:14px;background:#050a0e;color:#c8fff5;user-select:all}
+#host-guide .play{min-height:44px;font-size:15px}
+@media(max-width:900px){#portal h2.wordmark{font-size:12vw}#portal .copy{max-width:20em}}
+@media(max-width:650px),(max-aspect-ratio:4/5){
+ #portal .intro{padding:26svh 0 4svh}
+ #portal .copy{max-width:26em;display:block}
+ #portal h2.wordmark{font-size:17.5vw;margin-top:16px}
+ .controls{gap:12px}.switch{font-size:13px;min-height:36px;padding:0 11px;gap:6px}
+ #portal .actions{gap:18px}.actions{flex-wrap:wrap}
+ #portal .trailer-link{gap:5px}
+}
+@media(max-width:440px){
+ #bottown .version{display:none}
+ #portal .actions{gap:13px}
+ #portal .play{font-size:15px;padding:0 15px}
+ #portal .trailer-link{font-size:14px}
+ #portal .trailer-link svg{width:16px}
+ .controls{gap:10px}
+}
+@media(max-width:370px){#portal .version{display:none}.switch{font-size:12px;padding:0 9px}.controls{gap:7px}}
+@media(max-height:600px) and (orientation:landscape){
+ #portal .intro{padding:18px 0}
+ #portal h2.wordmark{font-size:10vw;margin-top:14px}
+ #portal .copy{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-height:740px) and (orientation:portrait){
+ #portal .intro{padding:21svh 0 3svh}
+ #portal .copy{margin-top:12px;font-size:15px;line-height:1.4}
+ #portal .actions{margin-top:16px}
+}
+@media(max-height:625px) and (orientation:portrait){
+ .shell{padding-bottom:14px;padding-top:12px}
+ #portal .intro{padding:19svh 0 2svh}
+ #portal .copy{margin-top:10px;font-size:14px;line-height:1.35}
+ #portal .actions{margin-top:10px}
+ #portal .trailer-link{height:42px}
+ #portal h2.wordmark{margin-top:11px}
+ #bottown main{padding-bottom:18px}
+}
+@media(max-width:380px){
+ #portal .card small{white-space:normal}
+}
 </style>
 </head>
 <body>
+<section id="bottown" class="project" aria-label="BOT TOWN">
 <div id="scene" aria-hidden="true"><video id="back" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="/bottown/combat.jpg">
 <source media="(prefers-reduced-motion: no-preference) and (max-aspect-ratio: 4/5)" src="/bottown/flight-portrait.mp4" type="video/mp4">
 <source media="(prefers-reduced-motion: no-preference) and (max-width: 900px)" src="/bottown/flight-small.mp4" type="video/mp4">
@@ -148,6 +213,7 @@ dialog h2{font-size:19px;letter-spacing:-.02em}
 <a class="version" href="https://github.com/timcash/bottown/releases/latest" aria-label="Release notes for version 0.27.0">v0.27.0</a>
 </div>
 <nav class="controls" aria-label="Game links">
+<a class="switch" href="#portal">Portal <svg class="line" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14m-6-6 6 6 6-6"/></svg></a>
 <a id="github" class="row" href="https://github.com/timcash/bottown">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.7 1.2 3.4.9.1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.2 1.2A11 11 0 0 1 12 6a11 11 0 0 1 3 .4C17.2 4.9 18.2 5.3 18.2 5.3c.7 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.5.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg>GitHub
 </a>
@@ -195,6 +261,59 @@ dialog h2{font-size:19px;letter-spacing:-.02em}
 </div>
 </section>
 </div>
+</section>
+<section id="portal" class="project" aria-label="Portal">
+<canvas aria-hidden="true" id="tunnel"></canvas>
+<div class="shell">
+<header>
+<div class="brand">
+<svg viewBox="0 0 52 44" aria-hidden="true" fill="none"><g stroke="currentColor" fill="none" stroke-width="2.8" transform="rotate(26 26 22)"><ellipse cx="18" cy="22" rx="9" ry="20"/><ellipse cx="26" cy="22" rx="9" ry="20"/><ellipse cx="34" cy="22" rx="9" ry="20"/></g></svg>
+<a class="version" href="https://github.com/timcash/portal/releases/tag/v0.2.0">v0.2.0</a>
+</div>
+<nav class="controls" aria-label="Portal links">
+<a class="switch" href="#bottown">BOT TOWN <svg class="line" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3m-6 6 6-6 6 6"/></svg></a>
+<a id="portal-github" class="row" href="https://github.com/timcash/portal">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.7 1.2 3.4.9.1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.2 1.2A11 11 0 0 1 12 6a11 11 0 0 1 3 .4C17.2 4.9 18.2 5.3 18.2 5.3c.7 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.5.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg>GitHub
+</a>
+</nav>
+</header>
+<div class="intro">
+<div class="tag">Peer-to-peer networking</div>
+<h2 class="wordmark">PORTAL</h2>
+<p class="copy">Connect two machines by public key. Test a direct connection once, or keep listening with the Portal daemon.</p>
+<div class="actions">
+<button class="play" id="host-install"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9 0h7"/></svg>Install on host</button>
+<a class="trailer-link" href="https://github.com/timcash/portal#develop">Developer CLI <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div>
+</div>
+<section aria-label="Download Portal">
+<div class="heading"><h2>Host downloads</h2><a class="guide" href="https://github.com/timcash/portal#connect-two-machines">Quick start ↗</a></div>
+<div class="platforms">
+<a class="card" id="portal-win" href="https://github.com/timcash/portal/releases/download/v0.2.0/portal-windows-x64.zip">
+<svg class="os" viewBox="0 0 28 28" aria-hidden="true"><path d="M1 4.5 12 3v10H1ZM14 2.7 27 1v12H14ZM1 15h11v10L1 23.5ZM14 15h13v12l-13-1.7Z"/></svg>
+<span><strong>Windows</strong><small>x64</small></span><svg class="arrow line" aria-hidden="true"><use href="#download"/></svg></a>
+<a class="card" id="portal-mac" href="https://github.com/timcash/portal/releases/download/v0.2.0/portal-macos-arm64.tar.gz">
+<svg class="os" viewBox="0 0 28 28" aria-hidden="true"><path d="M22.1 14.7c0-2.4 1.3-4.4 3.3-5.6-1.2-1.7-3-2.7-5.4-2.8-2.5-.2-4.6 1.5-5.9 1.5-1.3 0-3.3-1.4-5.3-1.4C5 6.4 1.6 9.8 1.6 15c0 5 3.7 12.2 7.1 12.2 1.8 0 3-1.2 5.6-1.2s3.6 1.2 5.5 1.2c2.3 0 4.5-3.8 5.8-7.2-2.2-.9-3.5-2.5-3.5-5.3M18.5 4.5c1-1.2 1.6-2.7 1.5-4.4-1.6.1-3.5 1-4.5 2.2-1 1.1-1.8 2.8-1.6 4.2a6 6 0 0 0 4.6-2"/></svg>
+<span><strong>macOS</strong><small>Apple Silicon</small></span><svg class="arrow line" aria-hidden="true"><use href="#download"/></svg></a>
+<a class="card" id="portal-linux" href="https://github.com/timcash/portal/releases/download/v0.2.0/portal-linux-x64.tar.gz">
+<svg class="os" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M16 1c-5 0-6 4-6 8 0 3-2 5-4 8l-2 5 2 1 3-6c-2 6 2 10 7 10s9-4 7-10l3 6 2-1-2-5c-2-3-4-5-4-8 0-4-1-8-6-8Zm0 5c-2-4-6 1-3 4-5 7-6 16 3 16s8-9 3-16c3-3-1-8-3-4Z"/><path d="m12 10 4-2 4 2-4 3ZM5 21l3 1 5 6-1 2-11-2 1-4Zm22 0-3 1-5 6 1 2 11-2-1-4Z"/><circle cx="14" cy="7.6" r="1"/><circle cx="18" cy="7.6" r="1"/></svg>
+<span><strong>Linux</strong><small>x86-64 · Steam Deck</small></span><svg class="arrow line" aria-hidden="true"><use href="#download"/></svg></a>
+<a class="card" id="portal-arm" href="https://github.com/timcash/portal/releases/download/v0.2.0/portal-linux-arm64.tar.gz">
+<svg class="os" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M16 1c-5 0-6 4-6 8 0 3-2 5-4 8l-2 5 2 1 3-6c-2 6 2 10 7 10s9-4 7-10l3 6 2-1-2-5c-2-3-4-5-4-8 0-4-1-8-6-8Zm0 5c-2-4-6 1-3 4-5 7-6 16 3 16s8-9 3-16c3-3-1-8-3-4Z"/><path d="m12 10 4-2 4 2-4 3ZM5 21l3 1 5 6-1 2-11-2 1-4Zm22 0-3 1-5 6 1 2 11-2-1-4Z"/><circle cx="14" cy="7.6" r="1"/><circle cx="18" cy="7.6" r="1"/></svg>
+<span><strong>Linux</strong><small>ARM64</small></span><svg class="arrow line" aria-hidden="true"><use href="#download"/></svg></a>
+
+</div>
+</section>
+</div>
+</section>
+<dialog id="host-guide" aria-labelledby="host-heading">
+<header><h2 id="host-heading">Install Portal on a host</h2><button class="round" aria-label="Close" onclick="this.closest('dialog').close()">✕</button></header>
+<p>On macOS or Linux, run this command in a terminal.</p>
+<pre id="command">curl -fsSL https://raw.githubusercontent.com/timcash/portal/v0.2.0/install.sh | sh</pre>
+<button class="play" id="copy-command">Copy command</button>
+<p>On Windows, <a href="https://github.com/timcash/portal/releases/download/v0.2.0/portal-windows-x64.zip">download the ZIP</a>, extract it and run <code>.\portal.exe id</code> in PowerShell.</p>
+<p><a href="https://github.com/timcash/portal#connect-two-machines">Connect two machines ↗</a></p>
+</dialog>
 <dialog id="trailer" aria-label="BOT TOWN · Campaign preview trailer"><header><h2>BOT TOWN · Campaign preview</h2><button class="round" aria-label="Close trailer" onclick="this.closest('dialog').close()">✕</button></header><video id="movie" controls playsinline preload="none"></video></dialog>
 <dialog id="instructions"><header><h2>Install BOT TOWN</h2><button class="round" aria-label="Close" onclick="this.closest('dialog').close()">✕</button></header><p></p></dialog>
 <script type="module">
@@ -205,6 +324,7 @@ const ios=/iPhone|iPad|iPod/i.test(ua)||(/mac/i.test(platform)&&navigator.maxTou
 const mobile=ios||/Android|CrOS|Windows Phone/i.test(ua+' '+platform)
 const device=mobile?'':/Steam[ -]?(Deck|OS)/i.test(ua)?'deck':/^win/i.test(platform)?'win':/^mac/i.test(platform)?'mac':/linux/i.test(platform)&&!/arm|aarch/i.test(platform)?'linux':''
 function recommend(id){
+  el('portal-'+(id==='deck'?'linux':id))?.classList.add('match')
   const card=el(id)
   if(!card)return
   card.classList.add('match')
@@ -212,10 +332,11 @@ function recommend(id){
 }
 if(device&&navigator.userAgentData?.getHighEntropyValues){
   navigator.userAgentData.getHighEntropyValues(['architecture','bitness']).then(({architecture,bitness})=>{
+    if(device==='linux'&&architecture==='arm'&&bitness!=='32')recommend('arm')
     if(bitness==='32'||(device==='mac'&&architecture==='x86')||(device!=='mac'&&architecture==='arm'))return
     recommend(device)
   }).catch(()=>recommend(device))
-}else recommend(device)
+}else recommend(!mobile&&/linux/i.test(platform)&&/arm|aarch/i.test(platform)?'arm':device)
 const install=el('install')
 install.hidden=!mobile
 let offer
@@ -235,6 +356,7 @@ install.onclick=async()=>{
 }
 const bg=el('back'),movie=el('movie'),trailer=el('trailer')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let gameVisible=location.hash!=='#portal'
 let motion=!reduced.matches&&!navigator.connection?.saveData
 const compact=matchMedia('(max-width: 900px)')
 const portrait=matchMedia('(max-aspect-ratio: 4/5)')
@@ -261,7 +383,7 @@ bg.addEventListener('loadeddata',()=>clearTimeout(watchdog))
 function update(){
   clearTimeout(watchdog)
   el('motion').hidden=el('watch').hidden=!navigator.onLine
-  const play=motion&&navigator.onLine&&!document.hidden&&!trailer.open
+  const play=gameVisible&&motion&&navigator.onLine&&!document.hidden&&!trailer.open
   bg.autoplay=play
   if(!play){bg.pause();status();return}
   bg.muted=true
@@ -307,6 +429,90 @@ reduced.addEventListener('change',()=>{motion=!reduced.matches&&!navigator.conne
 window.addEventListener('pageshow',event=>{if(event.persisted)update()})
 for(const event of ['online','offline'])window.addEventListener(event,update)
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/service-worker.js',{updateViaCache:'none'}).catch(()=>{})
+el('host-install').onclick=()=>el('host-guide').showModal()
+el('copy-command').onclick=async function(){
+  try{
+    await navigator.clipboard.writeText(el('command').textContent)
+    this.textContent='Copied'
+  }catch{
+    const range=document.createRange()
+    range.selectNodeContents(el('command'))
+    getSelection().removeAllRanges()
+    getSelection().addRange(range)
+    this.textContent='Select and copy above'
+  }
+  setTimeout(()=>this.textContent='Copy command',2200)
+}
+new IntersectionObserver(([game])=>{
+  gameVisible=game.isIntersecting
+  update()
+}).observe(el('bottown'))
+
+// A static, projected bundle of paths between two circular endpoints.
+// Redraw only when the section changes size.
+const tunnel=el('tunnel')
+function paint(){
+  const w=tunnel.clientWidth,h=tunnel.clientHeight,d=Math.min(devicePixelRatio,2)
+  tunnel.width=w*d;tunnel.height=h*d
+  const g=tunnel.getContext('2d')
+  const narrow=w/h<.8 || (w<=650 && h>600)
+  const r=narrow?Math.min(w*.30,h*(h<=625?.081:h<=740?.093:.112)):Math.min(w*.208,h*.289)
+  g.scale(d,d)
+  let seed=53
+  const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+  for(let i=0;i<w*h/860;i++){
+    g.fillStyle='rgba(176,219,255,'+rand()*.43+')'
+    const size=.4+rand()*1.25
+    g.fillRect(rand()*w,rand()*h,size,size)
+  }
+  g.translate(narrow?w*.54:w*.75,narrow?h*(h<=740?.185:.21):h*.426)
+  g.scale(r,r)
+  g.rotate(-.32)
+  const tau=Math.PI*2
+  function glow(x,y,rad,color){
+    const grad=g.createRadialGradient(x,y,0,x,y,rad)
+    grad.addColorStop(0,color);grad.addColorStop(1,'transparent')
+    g.fillStyle=grad;g.fillRect(x-rad,y-rad,2*rad,2*rad)
+  }
+  g.globalCompositeOperation='lighter'
+  glow(-.68,0,1.4,'#005459');glow(.7,0,1.6,'#242376')
+  const gradient=g.createLinearGradient(-1,0,1,0)
+  gradient.addColorStop(0,'#4affdc');gradient.addColorStop(.5,'#48bcff');gradient.addColorStop(1,'#b199ff')
+  g.strokeStyle=gradient
+  const ring=(x,a,b,alpha,width)=>{
+    g.globalAlpha=alpha;g.lineWidth=width;g.beginPath()
+    g.ellipse(x,0,a,b,0,0,tau);g.stroke()
+  }
+  for(let j=0;j<190;j++){
+    const t=j*tau/190, v=t+1.85
+    const y=Math.sin(t), z=Math.sin(v)
+    g.globalAlpha=.075+rand()*.32;g.lineWidth=.001+rand()*.0019
+    g.beginPath()
+    g.moveTo(-.68+.44*Math.cos(t),y)
+    g.bezierCurveTo(-.04+.1*Math.cos(t),.27*y,.04+.1*Math.cos(v),.26*z,.68+.44*Math.cos(v),z)
+    g.stroke()
+  }
+  for(const s of [-1,1]){
+    const x=s*.68
+    for(let j=0;j<44;j++){
+      let k=(j-22)/22
+      ring(x+s*k*.16,.44+.11*k,1+k*.13,.08+.22*(1-Math.abs(k)),.002)
+    }
+    for(const width of [.085,.036,.012,.004])ring(x,.44,1,.0028/width,width)
+    ring(x,.54,1.23,.29,.002)
+    ring(x,.565,1.28,.14,.002)
+    for(let i=0;i<2600;i++){
+      const t=rand()*tau,k=1+(rand()-.5)*rand()**2*.8
+      const a=x+Math.cos(t)*.44*k,b=Math.sin(t)*k
+      g.fillStyle=s<0?'#6affe7':'#c4adff'
+      g.globalAlpha=.15+rand()*.84
+      g.beginPath();g.arc(a,b,.001+rand()**4*.005,0,tau);g.fill()
+    }
+    g.globalAlpha=.52;glow(x+s*.31,-.7*s,.23,s<0?'#23c8ae':'#8575f2')
+  }
+}
+new ResizeObserver(paint).observe(tunnel)
+
 update()
 </script>
 </body>

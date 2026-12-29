@@ -3,7 +3,7 @@
   "short_name": "BOT TOWN",
   "description": "Pilot a mech, raid caves and hunt the boss behind enemy lines.",
   "id": "/bottown/",
-  "start_url": "/play.html",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "display_override": ["fullscreen", "standalone"],

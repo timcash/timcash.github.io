@@ -1,6 +1,14 @@
-# BOT TOWN · Tim Cash
+# Tim Cash · Projects
 
-[Play BOT TOWN](https://timcash.github.io/) in a browser with WebGL 2 and WebAssembly. The AI starts the campaign. Move with WASD, a controller or the touch stick to take control. Press G or use the fullscreen button. Press P to pause and see controls, M to toggle sound. Your pilot is saved in this browser.
+The homepage has two full-screen sections. Use the project arrows or scroll between [BOT TOWN](https://timcash.github.io/#bottown) and [Portal](https://timcash.github.io/#portal). Opening the homepage or launching the installed app leaves the choice of project to you.
+
+## Portal
+
+[Portal](https://github.com/timcash/portal) checks direct peer connections. [Download the host CLI and daemon](https://github.com/timcash/portal/releases/latest) or [set up the developer CLI](https://github.com/timcash/portal#develop).
+
+## BOT TOWN
+
+[Play BOT TOWN](https://timcash.github.io/play.html) in a browser with WebGL 2 and WebAssembly. The AI starts the campaign. Move with WASD, a controller or the touch stick to take control. Press G or use the fullscreen button. Press P to pause and see controls, M to toggle sound. Your pilot is saved in this browser.
 
 [Send feedback](https://github.com/timcash/bottown/issues) · [Download the desktop game](https://github.com/timcash/bottown/releases/latest) · [Third-party notices](bottown/notices.txt)
 
