@@ -200,6 +200,24 @@ html{scroll-snap-type:y proximity;scroll-behavior:smooth}
 #portal .card small b{font-weight:600;color:#efffff;white-space:nowrap}
 #portal .match small b{color:var(--hot)}
 @media(max-width:525px){#portal .card .arrow{display:none}#portal .card small{white-space:normal}}
+#portal-demo{position:absolute;z-index:-1;top:42%;left:74%;transform:translate(-50%,-50%);width:min(49vw,79svh);aspect-ratio:5/4;pointer-events:none;mix-blend-mode:screen;opacity:0}
+#portal-demo,#tunnel{transition:opacity .55s ease}
+#portal.with-film #tunnel{opacity:0}
+#portal.with-film #portal-demo{opacity:1}
+@media(max-width:650px),(max-aspect-ratio:4/5){
+ #portal-demo{left:50%;top:22%;width:min(97vw,39svh)}
+ #portal-github{display:none}
+}
+@media(max-height:740px) and (orientation:portrait){
+ #portal-demo{top:19%;width:min(97vw,30svh)}
+}
+@media(max-height:625px) and (orientation:portrait){
+ #portal-demo{top:18%;width:min(97vw,26svh)}
+}
+@media(max-height:600px) and (orientation:landscape){
+ #portal-demo{left:75%;top:41%;width:min(48vw,76svh)}
+}
+@media(prefers-reduced-motion:reduce){#portal-demo,#tunnel{transition:none}}
 </style>
 </head>
 <body>
@@ -267,6 +285,7 @@ html{scroll-snap-type:y proximity;scroll-behavior:smooth}
 </section>
 <section id="portal" class="project" aria-label="Portal">
 <canvas aria-hidden="true" id="tunnel"></canvas>
+<video muted playsinline loop disablepictureinpicture preload="none" id="portal-demo" aria-label="Both hosts run portal id. Copy B’s public key into portal listen on A, then paste A’s key into portal dial on B. Both verify the same session and 64 round trips."></video>
 <div class="shell">
 <header>
 <div class="brand">
@@ -278,6 +297,7 @@ html{scroll-snap-type:y proximity;scroll-behavior:smooth}
 <a id="portal-github" class="row" href="https://github.com/timcash/portal">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.7 1.2 3.4.9.1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.2 1.2A11 11 0 0 1 12 6a11 11 0 0 1 3 .4C17.2 4.9 18.2 5.3 18.2 5.3c.7 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.5.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg>GitHub
 </a>
+<button class="round" id="film-toggle" aria-label="Play Portal demo" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path id="film-icon" d="M5 2 18 10 5 18Z"/></svg></button>
 </nav>
 </header>
 <div class="intro">
@@ -311,10 +331,10 @@ html{scroll-snap-type:y proximity;scroll-behavior:smooth}
 </section>
 <dialog id="host-guide" aria-labelledby="host-heading">
 <header><h2 id="host-heading">Install Portal on a host</h2><button class="round" aria-label="Close" onclick="this.closest('dialog').close()">✕</button></header>
-<p>On macOS or Linux, run this command in a terminal.</p>
-<pre id="command">curl -fsSL https://raw.githubusercontent.com/timcash/portal/v0.2.0/install.sh | sh</pre>
+<p>Run this once in Bash or Zsh, or in Git Bash on Windows. It makes <code>portal</code> available immediately and adds it to your shell startup file if needed.</p>
+<pre id="command">source /dev/stdin &lt;&lt;&lt; "$(curl -fsSL https://raw.githubusercontent.com/timcash/portal/v0.2.1/install.sh)"</pre>
 <button class="play" id="copy-command">Copy command</button>
-<p>On Windows, <a href="https://github.com/timcash/portal/releases/download/v0.2.0/portal-windows-x64.zip">download the ZIP</a>, extract it and run <code>.\portal.exe id</code> in PowerShell.</p>
+<p>For PowerShell, <a href="https://github.com/timcash/portal/releases/download/v0.2.0/portal-windows-x64.zip">download the ZIP</a>, extract it and run <code>.\portal.exe id</code> in PowerShell.</p>
 <p><a href="https://github.com/timcash/portal#connect-two-machines">Connect two machines ↗</a></p>
 </dialog>
 <dialog id="trailer" aria-label="BOT TOWN · Campaign preview trailer"><header><h2>BOT TOWN · Campaign preview</h2><button class="round" aria-label="Close trailer" onclick="this.closest('dialog').close()">✕</button></header><video id="movie" controls playsinline preload="none"></video></dialog>
@@ -432,6 +452,36 @@ reduced.addEventListener('change',()=>{motion=!reduced.matches&&!navigator.conne
 window.addEventListener('pageshow',event=>{if(event.persisted)update()})
 for(const event of ['online','offline'])window.addEventListener(event,update)
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/service-worker.js',{updateViaCache:'none'}).catch(()=>{})
+// Load the silent demo only while the second project is in view.
+const demo=el('portal-demo'), filmButton=el('film-toggle')
+let nearPortal=false,filmWanted=!reduced.matches&&!navigator.connection?.saveData
+function filmState(){
+  filmButton.setAttribute('aria-label',demo.paused?'Play Portal demo':'Pause Portal demo')
+  el('film-icon').setAttribute('d',demo.paused?'M5 2 18 10 5 18Z':'M5 3h3v14H5zm7 0h3v14h-3z')
+}
+function syncFilm(){
+  filmButton.hidden=!navigator.onLine||!!demo.error
+  if(!nearPortal||document.hidden||!filmWanted||!navigator.onLine||demo.error){
+    demo.pause()
+    if(!navigator.onLine||demo.error||reduced.matches&&!filmWanted)el('portal').classList.remove('with-film')
+    return
+  }
+  if(!demo.src)demo.src='/portal.mp4'
+  demo.muted=true
+  demo.play().catch(filmState)
+}
+demo.onplaying=()=>{el('portal').classList.add('with-film');filmState()}
+demo.onpause=filmState
+demo.onerror=syncFilm
+filmButton.onclick=()=>{filmWanted=demo.paused;syncFilm()}
+new IntersectionObserver(([entry])=>{
+  nearPortal=entry.intersectionRatio>=.35
+  syncFilm()
+},{threshold:.35}).observe(el('portal'))
+document.addEventListener('visibilitychange',syncFilm)
+for(const name of ['online','offline','pageshow'])window.addEventListener(name,syncFilm)
+reduced.addEventListener('change',()=>{filmWanted=!reduced.matches;syncFilm()})
+
 el('host-install').onclick=()=>el('host-guide').showModal()
 el('copy-command').onclick=async function(){
   try{
