@@ -245,13 +245,26 @@ function status(){
   el('motion').setAttribute('aria-label',bg.paused?'Play background video':'Pause background video')
   el('motionIcon').setAttribute('d',bg.paused?'M5 2 18 10 5 18Z':'M5 3h3v14H5zm7 0h3v14h-3z')
 }
+// A stalled CDN request can leave the poster visible for a minute without
+// firing an error. Try the other encoding once, without overriding a pause.
+let watchdog,alternate=false
+function recover(){
+  if(alternate||!motion||document.hidden||!navigator.onLine||trailer.open||bg.readyState>=2)return
+  alternate=true
+  bg.src=bg.currentSrc.endsWith('/flight-small.mp4')?'/bottown/flight.mp4':'/bottown/flight-small.mp4'
+  update()
+}
+bg.addEventListener('error',recover)
+bg.addEventListener('loadeddata',()=>clearTimeout(watchdog))
 function update(){
+  clearTimeout(watchdog)
   el('motion').hidden=el('watch').hidden=!navigator.onLine
   const play=motion&&navigator.onLine&&!document.hidden&&!trailer.open
   bg.autoplay=play
   if(!play){bg.pause();status();return}
   bg.muted=true
-  if(bg.error||(!bg.currentSrc&&reduced.matches)||bg.networkState===bg.NETWORK_NO_SOURCE)bg.src=source()
+  if(!alternate&&(bg.error||(!bg.src&&(reduced.matches||bg.networkState===bg.NETWORK_NO_SOURCE))))bg.src=source()
+  if(!alternate&&bg.readyState<2)watchdog=setTimeout(recover,4500)
   if(bg.paused)bg.play().catch(status)
 }
 // Some browsers only allow video to start inside a user gesture. A manual
@@ -281,13 +294,15 @@ for(const dialog of document.querySelectorAll('dialog'))dialog.onclick=e=>{
 portrait.addEventListener('change',()=>{
   if(!bg.currentSrc||bg.currentSrc.endsWith(source())||!navigator.onLine)return
   const position=bg.currentTime
+  alternate=false
   bg.src=source()
   bg.currentTime=position
   update()
 })
 document.addEventListener('visibilitychange',update)
 reduced.addEventListener('change',()=>{motion=!reduced.matches&&!navigator.connection?.saveData;update()})
-for(const event of ['pageshow','online','offline'])window.addEventListener(event,update)
+window.addEventListener('pageshow',event=>{if(event.persisted)update()})
+for(const event of ['online','offline'])window.addEventListener(event,update)
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/service-worker.js',{updateViaCache:'none'}).catch(()=>{})
 update()
 </script>
