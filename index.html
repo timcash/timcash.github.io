@@ -311,12 +311,12 @@ html{scroll-snap-type:y proximity;scroll-behavior:smooth}
 </section>
 <section id="portal" class="project" aria-label="Portal">
 <canvas aria-hidden="true" id="tunnel"></canvas>
-<video muted playsinline loop disablepictureinpicture preload="none" id="portal-demo" aria-label="Two hosts exchange public keys. An illustrative H3 globe shows discovery through a distributed directory, outbound UDP probes through both routers, and direct traffic. Host A is red and Host B is yellow. The terminal session verifies 64 round trips with no data relay attempts."></video>
+<video muted playsinline loop disablepictureinpicture preload="none" id="portal-demo" aria-label="Portal overview: public-key pairing, HyperDHT discovery, UDP hole punching with automatic LAN shortest path, signed multiwriter causal DAG auto-merging into a BTreeMap KV store, live folder sync with 64 KiB block reuse, piped JSON Lines agent API, and 10-host cross-OS mesh convergence."></video>
 <div class="shell">
 <header>
 <div class="brand">
 <svg viewBox="0 0 52 44" aria-hidden="true" fill="none"><g stroke="currentColor" fill="none" stroke-width="2.8" transform="rotate(26 26 22)"><ellipse cx="18" cy="22" rx="9" ry="20"/><ellipse cx="26" cy="22" rx="9" ry="20"/><ellipse cx="34" cy="22" rx="9" ry="20"/></g></svg>
-<a class="version" href="https://github.com/timcash/portal/releases/tag/v0.3.0">v0.3.0</a>
+<a class="version" href="https://github.com/timcash/portal/releases/tag/v0.4.0">v0.4.0</a>
 </div>
 <nav class="controls" aria-label="Portal links">
 <a class="switch" href="#bottown">BOT TOWN <svg class="line" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3m-6 6 6-6 6 6"/></svg></a>
@@ -329,7 +329,7 @@ html{scroll-snap-type:y proximity;scroll-behavior:smooth}
 <div class="intro">
 <div class="tag">Peer-to-peer networking</div>
 <h2 class="wordmark">PORTAL</h2>
-<p class="copy">Connect two machines by public key. Test a direct connection once, or keep listening with the Portal daemon.</p>
+<p class="copy">Connect machines by public key. Replicate an auto-merging multiwriter KV store, sync live folders, and punch through NATs directly.</p>
 <div class="actions">
 <button class="play" id="host-install"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9 0h7"/></svg>Install on host</button>
 <a class="trailer-link" href="https://github.com/timcash/portal#develop">Developer CLI <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
@@ -338,18 +338,18 @@ html{scroll-snap-type:y proximity;scroll-behavior:smooth}
 <section aria-label="Download Portal">
 <div class="heading"><h2>Host downloads</h2><a class="guide" href="https://github.com/timcash/portal#connect-two-machines">Quick start ↗</a></div>
 <div class="platforms">
-<a class="card" id="portal-win" title="617,786 bytes to download · 1,413,120 bytes unpacked" aria-description="617,786 bytes to download · 1,413,120 bytes unpacked" href="https://github.com/timcash/portal/releases/download/v0.3.0/portal-windows-x64.zip">
+<a class="card" id="portal-win" title="1,041,132 bytes to download · 2,294,784 bytes unpacked" aria-description="1,041,132 bytes to download · 2,294,784 bytes unpacked" href="https://github.com/timcash/portal/releases/download/v0.4.0/portal-windows-x64.zip">
 <svg class="os" viewBox="0 0 28 28" aria-hidden="true"><path d="M1 4.5 12 3v10H1ZM14 2.7 27 1v12H14ZM1 15h11v10L1 23.5ZM14 15h13v12l-13-1.7Z"/></svg>
-<span><strong>Windows</strong><small>x64 · <b>618 KB</b></small></span><svg class="arrow line" aria-hidden="true"><use href="#download"/></svg></a>
-<a class="card" id="portal-mac" title="Apple Silicon · 508,625 bytes to download · 1,161,939 bytes unpacked" aria-description="508,625 bytes to download · 1,161,939 bytes unpacked" href="https://github.com/timcash/portal/releases/download/v0.3.0/portal-macos-arm64.tar.gz">
+<span><strong>Windows</strong><small>x64 · <b>1.04 MB</b></small></span><svg class="arrow line" aria-hidden="true"><use href="#download"/></svg></a>
+<a class="card" id="portal-mac" title="Apple Silicon · 859,847 bytes to download · 1,846,867 bytes unpacked" aria-description="859,847 bytes to download · 1,846,867 bytes unpacked" href="https://github.com/timcash/portal/releases/download/v0.4.0/portal-macos-arm64.tar.gz">
 <svg class="os" viewBox="0 0 28 28" aria-hidden="true"><path d="M22.1 14.7c0-2.4 1.3-4.4 3.3-5.6-1.2-1.7-3-2.7-5.4-2.8-2.5-.2-4.6 1.5-5.9 1.5-1.3 0-3.3-1.4-5.3-1.4C5 6.4 1.6 9.8 1.6 15c0 5 3.7 12.2 7.1 12.2 1.8 0 3-1.2 5.6-1.2s3.6 1.2 5.5 1.2c2.3 0 4.5-3.8 5.8-7.2-2.2-.9-3.5-2.5-3.5-5.3M18.5 4.5c1-1.2 1.6-2.7 1.5-4.4-1.6.1-3.5 1-4.5 2.2-1 1.1-1.8 2.8-1.6 4.2a6 6 0 0 0 4.6-2"/></svg>
-<span><strong>macOS</strong><small>ARM64 · <b>509 KB</b></small></span><svg class="arrow line" aria-hidden="true"><use href="#download"/></svg></a>
-<a class="card" id="portal-linux" title="1,266,373 bytes to download · 2,671,704 bytes unpacked · Steam Deck compatible" aria-description="1,266,373 bytes to download · 2,671,704 bytes unpacked · Steam Deck compatible" href="https://github.com/timcash/portal/releases/download/v0.3.0/portal-linux-x64.tar.gz">
+<span><strong>macOS</strong><small>ARM64 · <b>860 KB</b></small></span><svg class="arrow line" aria-hidden="true"><use href="#download"/></svg></a>
+<a class="card" id="portal-linux" title="1,674,991 bytes to download · 3,544,624 bytes unpacked · Steam Deck compatible" aria-description="1,674,991 bytes to download · 3,544,624 bytes unpacked · Steam Deck compatible" href="https://github.com/timcash/portal/releases/download/v0.4.0/portal-linux-x64.tar.gz">
 <svg class="os" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M16 1c-5 0-6 4-6 8 0 3-2 5-4 8l-2 5 2 1 3-6c-2 6 2 10 7 10s9-4 7-10l3 6 2-1-2-5c-2-3-4-5-4-8 0-4-1-8-6-8Zm0 5c-2-4-6 1-3 4-5 7-6 16 3 16s8-9 3-16c3-3-1-8-3-4Z"/><path d="m12 10 4-2 4 2-4 3ZM5 21l3 1 5 6-1 2-11-2 1-4Zm22 0-3 1-5 6 1 2 11-2-1-4Z"/><circle cx="14" cy="7.6" r="1"/><circle cx="18" cy="7.6" r="1"/></svg>
-<span><strong>Linux</strong><small>x86-64 · <b>1.27 MB</b></small></span><svg class="arrow line" aria-hidden="true"><use href="#download"/></svg></a>
-<a class="card" id="portal-arm" title="1,156,069 bytes to download · 2,306,288 bytes unpacked" aria-description="1,156,069 bytes to download · 2,306,288 bytes unpacked" href="https://github.com/timcash/portal/releases/download/v0.3.0/portal-linux-arm64.tar.gz">
+<span><strong>Linux</strong><small>x86-64 · <b>1.67 MB</b></small></span><svg class="arrow line" aria-hidden="true"><use href="#download"/></svg></a>
+<a class="card" id="portal-arm" title="1,508,126 bytes to download · 3,027,184 bytes unpacked" aria-description="1,508,126 bytes to download · 3,027,184 bytes unpacked" href="https://github.com/timcash/portal/releases/download/v0.4.0/portal-linux-arm64.tar.gz">
 <svg class="os" viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M16 1c-5 0-6 4-6 8 0 3-2 5-4 8l-2 5 2 1 3-6c-2 6 2 10 7 10s9-4 7-10l3 6 2-1-2-5c-2-3-4-5-4-8 0-4-1-8-6-8Zm0 5c-2-4-6 1-3 4-5 7-6 16 3 16s8-9 3-16c3-3-1-8-3-4Z"/><path d="m12 10 4-2 4 2-4 3ZM5 21l3 1 5 6-1 2-11-2 1-4Zm22 0-3 1-5 6 1 2 11-2-1-4Z"/><circle cx="14" cy="7.6" r="1"/><circle cx="18" cy="7.6" r="1"/></svg>
-<span><strong>Linux</strong><small>ARM64 · <b>1.16 MB</b></small></span><svg class="arrow line" aria-hidden="true"><use href="#download"/></svg></a>
+<span><strong>Linux</strong><small>ARM64 · <b>1.51 MB</b></small></span><svg class="arrow line" aria-hidden="true"><use href="#download"/></svg></a>
 
 </div>
 </section>
@@ -362,7 +362,7 @@ html{scroll-snap-type:y proximity;scroll-behavior:smooth}
 <button id="portal-powershell" aria-pressed="false">Windows</button>
 </div>
 <p id="shell-hint"></p>
-<pre id="command">source /dev/stdin &lt;&lt;&lt; "$(curl -fsSL https://raw.githubusercontent.com/timcash/portal/v0.3.0/install.sh)"</pre>
+<pre id="command">source /dev/stdin &lt;&lt;&lt; "$(curl -fsSL https://raw.githubusercontent.com/timcash/portal/v0.4.0/install.sh)"</pre>
 <button class="play" id="copy-command">Copy command</button>
 <p>Then run <code>portal id</code> in a private folder. No separate runtime or developer tools required.</p>
 <p><a href="https://github.com/timcash/portal#connect-two-machines">Connect two machines ↗</a></p>
@@ -491,9 +491,9 @@ function filmState(){
 }
 const mediumFilm=matchMedia('(max-aspect-ratio: 6/5)')
 function demoSource(){
-  if(portrait.matches)return '/portal-tall.mp4?v=0f367b03fafb'
-  if(mediumFilm.matches)return '/portal-square.mp4?v=cc70e7fb2ce5'
-  return '/portal-wide.mp4?v=f4cb94c65ba4'
+  if(portrait.matches)return '/portal-tall.mp4?v=289f92667b87'
+  if(mediumFilm.matches)return '/portal-square.mp4?v=1df061aab369'
+  return '/portal-wide.mp4?v=b3b642ef0725'
 }
 function syncFilm(){
   filmButton.hidden=!navigator.onLine||!!demo.error
@@ -532,7 +532,7 @@ function chooseShell(windows){
     ? 'Paste into PowerShell on Windows 10 or 11 (x64).'
     : 'Paste into Bash or Zsh on Apple silicon (macOS 15+) or Linux (x64 or ARM64).'
   el('command').textContent=windows
-    ? 'irm https://raw.githubusercontent.com/timcash/portal/v0.3.0/install.ps1 | iex'
+    ? 'irm https://raw.githubusercontent.com/timcash/portal/v0.4.0/install.ps1 | iex'
     : unixInstall
   el('copy-command').textContent='Copy command'
 }

@@ -4,9 +4,9 @@ The homepage has two full-screen sections. Use the project arrows or scroll betw
 
 ## Portal
 
-[Portal](https://github.com/timcash/portal) checks direct peer connections. [Download the host CLI and daemon](https://github.com/timcash/portal/releases/latest) or [set up the developer CLI](https://github.com/timcash/portal#develop).
+[Portal](https://github.com/timcash/portal) connects machines by public key with direct NAT traversal, LAN preference, an auto-merging multiwriter KV store, live folder sync, and a piped JSON Lines agent API. [Download the host CLI](https://github.com/timcash/portal/releases/latest) or [build from source](https://github.com/timcash/portal#build-from-source).
 
-[Watch the connection demo](https://timcash.github.io/portal.mp4?v=ca16f80a14dd). The globe illustrates one possible route through two networks. Its locations and routing paths are illustrative. The terminal results come from a local test. A distributed hash table (DHT) helps one host find the other. Both send outbound UDP probes to establish a path through their routers. Once connected, the two hosts exchange data directly.
+[Watch the Portal overview video](https://timcash.github.io/portal.mp4?v=b3b642ef0725) (generated with Bloodshot via `./portal-dev video`). It walks through public-key pairing, HyperDHT discovery, simultaneous UDP hole punching, automatic LAN shortest path, signed multiwriter causal DAG auto-merging into a `BTreeMap` KV store, 64 KiB block-reusing live folder sync, `portal watch --stdio`, and 10-host cross-OS convergence.
 
 Globe geometry uses [H3](https://h3geo.org/docs/core-library/overview/) and [Natural Earth land via World Atlas](https://github.com/topojson/world-atlas).
 

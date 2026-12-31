@@ -24,8 +24,8 @@ async function installGame() {
   // Never replace the working offline copy with a mismatched set.
   const [landing, player] = await Promise.all([fetch(requests[0]),fetch(requests[1])]);
   const home = await landing.clone().text();
-  if (!landing.ok || !home.includes('/portal/v0.3.0/install.ps1') ||
-      !home.includes('/portal-wide.mp4?v=f4cb94c65ba4') ||
+  if (!landing.ok || !home.includes('/portal/v0.4.0/install.ps1') ||
+      !home.includes('/portal-wide.mp4?v=b3b642ef0725') ||
       !player.ok || !(await player.clone().text()).includes(GAME_UI)) {
     throw new Error("Waiting for the matching BOT TOWN home page");
   }
